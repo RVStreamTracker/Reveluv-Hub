@@ -1773,14 +1773,16 @@ var RV_ACCOUNTS = {
     return fetch("https://ws.audioscrobbler.com/2.0/?" + q + "&api_key=" + LFK + "&format=json").then(function(r){ return r.json(); });
   }
   // refresh play counts by themselves when they are more than a day old
-  function lfAuto(){ if (!LFK || !prof || !prof.lastfm_username || lfBusy) return; var old = !LFS || !LFS.at || LFS.week == null || Date.now() - LFS.at > 864e5; if (old) lfLoadStats(); }
+  var LF_PAUSED = true; // set to false once Last.fm Pro is active on the site's API key
+  function lfPauseBox(){ return '<div class="lfn" role="status"><span class="lfi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></span><div class="lfb"><h4>Last.fm connections are paused</h4><p>Last.fm now requires a paid Pro subscription, so connecting, refreshing and leaderboard updates are paused for now. The leaderboard shows the last numbers saved before the pause.</p></div></div>'; }
+  function lfAuto(){ if (LF_PAUSED || !LFK || !prof || !prof.lastfm_username || lfBusy) return; var old = !LFS || !LFS.at || LFS.week == null || Date.now() - LFS.at > 864e5; if (old) lfLoadStats(); }
   function lfArtist(s){ return s.cat === "solo" ? s.who : s.cat === "unit" ? "Red Velvet - IRENE & SEULGI" : "Red Velvet"; }
   function lfProg(done, total){
     var b = box.querySelector("#lfprog"); if (!b) return;
     b.querySelector("u").style.width = (total ? done / total * 100 : 0) + "%";
     b.nextElementSibling.textContent = "Reading your Last.fm history: page " + done + " of " + total;
   }
-  function lfLoadStats(){
+  function lfLoadStats(){ if (LF_PAUSED) return;
     if (lfBusy || !prof || !prof.lastfm_username) return;
     lfBusy = true; lfMsg = ""; var name = prof.lastfm_username, seen = {}, jobs = [];
     SONGS.forEach(function(s){ var a = lfArtist(s), k = a + "|" + s.t; if (!seen[k]) { seen[k] = 1; jobs.push({a:a, t:s.t}); } });
@@ -1831,6 +1833,7 @@ var RV_ACCOUNTS = {
   }
   var RV_CONTACT = ""; // optional link or address people should use when their update stays stuck
   function lfNotice(){
+    if (LF_PAUSED) return prof ? lfPauseBox() : "";
     if (!prof || !prof.show_on_leaderboard || !prof.lastfm_username || lfBusy || !prof.scores_at) return "";
     var age = Date.now() - new Date(prof.scores_at).getTime(); if (!(age > 30 * 36e5)) return "";
     var bad = age > 54 * 36e5, days = Math.max(1, Math.round(age / 864e5));
@@ -1845,6 +1848,12 @@ var RV_ACCOUNTS = {
       '<div class="arow"><button class="abtn" type="button" id="alfn">' + rf + 'Refresh now</button>' + cbtn + '<span class="lfa">Last updated ' + (days === 1 ? "yesterday" : days + " days ago") + '</span></div></div></div>';
   }
   function lfCard(){
+    var h = lfCard0();
+    if (!LF_PAUSED || !LFK) return h;
+    if (!prof.lastfm_username) return '<div class="lfc off"><h4>Connect Last.fm</h4><p>Connecting is paused for now. It will come back once the site can use Last.fm again.</p></div>';
+    return h.replace(/<button[^>]*id="alf[rl]"[\s\S]*?<\/button>/g, "").replace("Connected. Load your play counts to see them here and in each song.", "Connected. Loading play counts is paused for now.");
+  }
+  function lfCard0(){
     if (!LFK) return '<div class="psoon"><div class="row2"><div><b>Last.fm play counts</b><span class="d">See how many times you\'ve played every Red Velvet song.</span></div><span class="tag">Soon</span></div></div>';
     if (!prof.lastfm_username) {
       return '<div class="lfc off"><h4>Connect Last.fm</h4><p>Type your Last.fm username to see how many times you have played each Red Velvet song. Your listening history needs to be public on Last.fm.</p><form id="alf" novalidate><input id="alfu" placeholder="Last.fm username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40"><button class="abtn" type="submit" id="alfb">Connect</button></form><div class="aerr" id="aerr" role="alert">' + esc(lfMsg) + '</div></div>';
@@ -1870,7 +1879,7 @@ var RV_ACCOUNTS = {
     return "Couldn't reach Last.fm. Try again.";
   }
   var LFNET = "Couldn't reach Last.fm. Check your connection, or turn off any ad blocker for this site, and try again.";
-  function lfConnect(){
+  function lfConnect(){ if (LF_PAUSED) return;
     var u = (document.getElementById("alfu").value || "").trim();
     if (!/^[A-Za-z0-9_-]{2,15}$/.test(u)) { err("Last.fm usernames are 2 to 15 letters, numbers, dashes or underscores."); return; }
     var b = document.getElementById("alfb"); b.disabled = true; err("");
@@ -1918,6 +1927,7 @@ var RV_ACCOUNTS = {
     sec.hidden = false;
     var t = LBT.filter(function(x){ return x[0] === lbHomeTab; })[0];
     sec.innerHTML = '<div class="lbh"><div><h2>Top Red Velvet listeners</h2><p>Fans with the most Red Velvet plays on Last.fm, ' + t[3] + '.</p></div>' + lbTabs("data-lbh", lbHomeTab) + '</div><div id="lbbody"><div class="lbempty">Loading…</div></div><p class="lbnote">Fans appear here after they connect Last.fm and switch on the leaderboard in their profile.</p>';
+    if (LF_PAUSED) { var lb0 = document.getElementById("lbbody"); if (lb0) lb0.insertAdjacentHTML("beforebegin", lfPauseBox()); }
     lbFetch(t[1], 10).then(function(rows){
       var b = document.getElementById("lbbody"); if (!b || lbHomeTab !== t[0]) return;
       if (rows === null) { b.innerHTML = '<div class="lbempty">Couldn\'t load the leaderboard. Check your connection and try again.</div>'; return; }
