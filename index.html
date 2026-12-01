@@ -1795,13 +1795,13 @@ var RV_ACCOUNTS = {
           if (d.error === 6) { fatal = "That Last.fm user wasn't found."; return 1; }
           if (d.error === 17) { fatal = "This Last.fm profile hides its listening history. In Last.fm, go to Settings > Privacy and untick \"Hide recent listening information\"."; return 1; }
           if (d.error === 10 || d.error === 26) { fatal = "The site's Last.fm key isn't working. Tell the site owner."; return 1; }
-          return 1;
+          fatal = lfWhy(d); return 1;
         }
         var tt = d && d.toptracks; if (!tt) return 1;
         var list = Array.isArray(tt.track) ? tt.track : (tt.track ? [tt.track] : []);
         list.forEach(function(t){ var ar = t.artist && (t.artist.name || t.artist["#text"]) || "", k = (ar + "|" + t.name).toLowerCase(); if (keys[k]) plays[keys[k]] = (plays[keys[k]] || 0) + (parseInt(t.playcount, 10) || 0); });
         return parseInt(tt["@attr"] && tt["@attr"].totalPages, 10) || 1;
-      }, function(){ return 1; });
+      }, function(){ fatal = LFNET; return 1; });
     }
     getPage(1, 0).then(function(tp){
       var n = Math.min(tp, 10), next = 2, done = 1; lfProg(done, n);
@@ -1861,18 +1861,27 @@ var RV_ACCOUNTS = {
     } else h += '<div class="lfc off"><h4><i></i>Last.fm: ' + esc(prof.lastfm_username) + '</h4><p>Connected. Load your play counts to see them here and in each song.</p><div class="arow"><button class="abtn" type="button" id="alfl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg>Load my play counts</button><button class="abtn ghost" type="button" id="alfd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14l-2 2a3.5 3.5 0 01-5-5l2-2M14 10l2-2a3.5 3.5 0 015 5l-2 2M8 16l8-8M4 4l2 2M20 20l-2-2"/></svg>Disconnect</button></div></div>';
     return h + (lfMsg ? '<div class="aerr" role="alert">' + esc(lfMsg) + '</div>' : '') + '</div>';
   }
+  function lfWhy(d){
+    if (d && d.error === 6) return "That Last.fm user wasn't found.";
+    if (d && d.error === 29) return "Last.fm is busy right now. Wait a minute and try again.";
+    if (d && (d.error === 10 || d.error === 26)) return "The site's Last.fm key isn't working. Tell the site owner.";
+    if (d && d.error === 17) return "This Last.fm profile hides its listening history. In Last.fm, go to Settings > Privacy and untick \"Hide recent listening information\".";
+    if (d && d.error) return "Last.fm sent back an error (" + (d.message || d.error) + "). Try again in a bit.";
+    return "Couldn't reach Last.fm. Try again.";
+  }
+  var LFNET = "Couldn't reach Last.fm. Check your connection, or turn off any ad blocker for this site, and try again.";
   function lfConnect(){
     var u = (document.getElementById("alfu").value || "").trim();
     if (!/^[A-Za-z0-9_-]{2,15}$/.test(u)) { err("Last.fm usernames are 2 to 15 letters, numbers, dashes or underscores."); return; }
     var b = document.getElementById("alfb"); b.disabled = true; err("");
     lfCall({method: "user.getInfo", user: u}).then(function(d){
-      if (!d || d.error || !d.user) { b.disabled = false; err(d && d.error === 6 ? "That Last.fm user wasn't found." : "Couldn't reach Last.fm. Try again."); return; }
+      if (!d || d.error || !d.user) { b.disabled = false; err(lfWhy(d)); return; }
       var real = d.user.name || u;
       sb.from("lastfm_links").upsert({id: user.id, lastfm_username: real}).then(function(r){
         if (r.error) { b.disabled = false; err("Couldn't save your Last.fm username. The site owner may still need to finish the leaderboard setup."); return; }
         prof.lastfm_username = real; lfMsg = ""; lfLoadCache(); view(); lfLoadStats();
       });
-    }, function(){ b.disabled = false; err("Couldn't reach Last.fm. Try again."); });
+    }, function(){ b.disabled = false; err(LFNET); });
   }
   function lfDisconnect(){
     sb.from("lastfm_links").delete().eq("id", user.id).then(function(r){
