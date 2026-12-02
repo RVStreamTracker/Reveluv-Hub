@@ -1,7 +1,9 @@
 import json
 import os
+import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -11,6 +13,75 @@ SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
 SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_KEY", "").strip()
 LASTFM_KEY = os.environ.get("LASTFM_KEY", "").strip()
 LASTFM = "https://ws.audioscrobbler.com/2.0/"
+SFM = "https://api.stats.fm/api/v1"
+SFM_FAMILY = {"red velvet", "irene", "seulgi", "wendy", "joy", "yeri", "irene seulgi", "red velvet irene seulgi"}
+LASTFM_BLOCKED = False   # becomes True if Last.fm says the key owner needs Pro
+
+
+def norm(s):
+    return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+
+
+def titles():
+    """Same song list the website uses, as normalised titles."""
+    out = set()
+    for t in list(update.SPOTIFY) + list(update.BSIDES) + list(update.JAPANESE):
+        out.add(norm(t))
+    for info in update.EXTRA.values():
+        for t in info["songs"]:
+            out.add(norm(t))
+    out.discard("")
+    return out
+
+
+def sfm_get(path):
+    for attempt in range(5):
+        try:
+            return http(SFM + path, {"User-Agent": "RVStreamTracker leaderboard", "Accept": "application/json"})
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                time.sleep(2 * (attempt + 1))
+                continue
+            print("  stats.fm error", e.code, "for", path[:60])
+            return None
+        except Exception as e:
+            print("  stats.fm request failed:", e)
+            time.sleep(1)
+    return None
+
+
+def statsfm_totals(uid, want):
+    """Returns (week, month, alltime) of tracked-song plays, or None if the profile can't be read."""
+    d = sfm_get("/users/" + uid + "/top/tracks?range=lifetime&limit=1000") or sfm_get("/users/" + uid + "/top/tracks?range=lifetime&limit=500")
+    if not d or "items" not in d:
+        return None
+    found, arts = [], set()
+    for it in d["items"]:
+        tr = it.get("track") or {}
+        artists = tr.get("artists") or []
+        if not any(norm(a.get("name")) in SFM_FAMILY for a in artists) or norm(tr.get("name")) not in want:
+            continue
+        found.append(tr["id"])
+        arts.update(a["id"] for a in artists if norm(a.get("name")) in SFM_FAMILY)
+    alltime = 0
+    for tid in found:
+        r = sfm_get("/users/" + uid + "/streams/tracks/" + str(tid) + "/stats?range=lifetime")
+        if r is None:
+            return None
+        alltime += int(((r.get("items") or {}).get("count")) or 0)
+        time.sleep(0.15)
+    now = int(time.time() * 1000)
+    out = []
+    for days in (7, 30):
+        n = 0
+        for a in arts:
+            r = sfm_get("/users/" + uid + "/streams/artists/" + str(a) + "/stats?after=" + str(now - days * 86400000) + "&before=" + str(now))
+            if r is None:
+                return None
+            n += int(((r.get("items") or {}).get("count")) or 0)
+            time.sleep(0.15)
+        out.append(n)
+    return out[0], out[1], alltime
 
 
 def track_keys():
@@ -58,6 +129,9 @@ def lastfm_total(user, period, keys, max_pages):
         if not d or d.get("error") or "toptracks" not in d:
             if d and d.get("error"):
                 print("  Last.fm error", d.get("error"), d.get("message"))
+                if "pro" in str(d.get("message", "")).lower():
+                    global LASTFM_BLOCKED
+                    LASTFM_BLOCKED = True
             return None
         tt = d["toptracks"]
         tracks = tt.get("track") or []
@@ -76,27 +150,55 @@ def lastfm_total(user, period, keys, max_pages):
 
 
 def main():
-    if not (SUPABASE_URL and SERVICE_KEY and LASTFM_KEY):
-        print("Missing SUPABASE_URL, SUPABASE_SERVICE_KEY or LASTFM_KEY secret. Nothing to do.")
+    if not (SUPABASE_URL and SERVICE_KEY):
+        print("Missing SUPABASE_URL or SUPABASE_SERVICE_KEY secret. Nothing to do.")
         sys.exit(1)
     keys = track_keys()
-    on = {r["id"] for r in sb("profiles?select=id&show_on_leaderboard=eq.true") or []}
-    links = [r for r in sb("lastfm_links?select=id,lastfm_username") or [] if r["id"] in on]
-    print(len(links), "listener(s) on the leaderboard")
+    want = titles()
+    rows = sb("profiles?select=id,listen_source&show_on_leaderboard=eq.true") or []
+    source = {r["id"]: r.get("listen_source") for r in rows}
+    now = lambda: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+    # stats.fm listeners
+    sf = [r for r in sb("statsfm_links?select=id,statsfm_id") or [] if source.get(r["id"]) == "statsfm"]
+    print(len(sf), "stats.fm listener(s) on the leaderboard")
     ok = skipped = 0
-    for r in links:
+    for n, r in enumerate(sf, 1):
+        res = statsfm_totals(r["statsfm_id"], want)
+        if res is None:
+            print("Skipped stats.fm listener", n, "(could not read their stats.fm; keeping their old numbers)")
+            skipped += 1
+            continue
+        week, month, alltime = res
+        sb("profiles?id=eq." + r["id"], "PATCH", {
+            "plays_week": week, "plays_month": month, "plays_all": alltime,
+            "sfm_week": week, "sfm_month": month, "sfm_all": alltime, "sfm_at": now(), "scores_at": now()})
+        print("Updated stats.fm listener", n, "- week", week, "month", month, "all", alltime)
+        ok += 1
+
+    # Last.fm listeners
+    links = [r for r in sb("lastfm_links?select=id,lastfm_username") or [] if r["id"] in source and source[r["id"]] != "statsfm"]
+    print(len(links), "Last.fm listener(s) on the leaderboard")
+    for n, r in enumerate(links, 1):
+        if not LASTFM_KEY:
+            print("No LASTFM_KEY secret, skipping Last.fm listeners.")
+            break
+        if LASTFM_BLOCKED:
+            print("Last.fm wants the key owner to have Pro, so skipping the other Last.fm listeners (their old numbers stay).")
+            skipped += len(links) - n + 1
+            break
         name = r["lastfm_username"]
         week = lastfm_total(name, "7day", keys, 6)
         month = lastfm_total(name, "1month", keys, 6) if week is not None else None
         alltime = lastfm_total(name, "overall", keys, 10) if month is not None else None
         if alltime is None:
-            print("Skipped", name, "(could not read their Last.fm; keeping their old numbers)")
+            print("Skipped listener", n, "(could not read their Last.fm; keeping their old numbers)")
             skipped += 1
             continue
         sb("profiles?id=eq." + r["id"], "PATCH", {
             "plays_week": week, "plays_month": month, "plays_all": alltime,
-            "scores_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
-        print("Updated", name, "- week", week, "month", month, "all", alltime)
+            "lf_week": week, "lf_month": month, "lf_all": alltime, "scores_at": now()})
+        print("Updated listener", n, "- week", week, "month", month, "all", alltime)
         ok += 1
     print("Done:", ok, "updated,", skipped, "skipped")
 
