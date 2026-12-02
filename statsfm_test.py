@@ -37,11 +37,21 @@ try: aid = s["items"]["artists"][0]["id"]
 except Exception: pass
 if aid:
     show("6. my streams of that artist", "/users/" + uid + "/streams/artists/" + str(aid) + "/stats?range=lifetime")
-t = show("7. search for the song Psycho", "/search/elastic?query=Red%20Velvet%20Psycho&type=track&limit=3")
-tid = None
-try: tid = t["items"]["tracks"][0]["id"]
-except Exception: pass
-if tid:
-    show("8. my streams of that song", "/users/" + uid + "/streams/tracks/" + str(tid) + "/stats?range=lifetime")
-    show("9. same, last 4 weeks", "/users/" + uid + "/streams/tracks/" + str(tid) + "/stats?range=weeks")
+# find Red Velvet songs this person actually played, then ask for per-song counts
+rv = []
+code, cors, body = get("/users/" + uid + "/top/tracks?range=lifetime&limit=500")
+try:
+    for it in json.loads(body)["items"]:
+        tr = it["track"]
+        if any(a["id"] == 81729 for a in tr["artists"]):
+            rv.append((tr["id"], tr["name"], it.get("streams"), it.get("position")))
+except Exception as e:
+    print("\ncould not read top tracks:", e)
+print("\n=== 7. Red Velvet songs found in the lifetime top list: " + str(len(rv)))
+for r in rv[:8]: print("   id", r[0], "|", r[1], "| streams in list:", r[2], "| position:", r[3])
+for r in rv[:3]:
+    show("8. per-song lifetime count for " + r[1], "/users/" + uid + "/streams/tracks/" + str(r[0]) + "/stats?range=lifetime")
+show("9. artist top songs (try A)", "/users/" + uid + "/top/artists/81729/tracks?range=lifetime&limit=5")
+show("10. artist top songs (try B)", "/users/" + uid + "/top/tracks?range=lifetime&limit=5&artistId=81729")
+show("11. search by song name", "/search/elastic?query=Psycho&type=track&limit=5")
 print("\nisPlus for this profile:", ((u or {}).get("item") or {}).get("isPlus"))
