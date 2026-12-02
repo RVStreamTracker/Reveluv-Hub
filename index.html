@@ -1762,11 +1762,13 @@ var RV_ACCOUNTS = {
 
   var LFK = RV_ACCOUNTS.lastfmKey || "", LFS = null, lfBusy = false, lfMsg = "";
   function onHome(){ return !!user && step !== "pick" && step !== "change" && step !== "delete" && step !== "signout"; }
-  function lfCacheKey(n){ return "rv_lf_" + n.toLowerCase(); }
+  function src(){ return prof && prof.listen_source === "statsfm" ? "statsfm" : "lastfm"; }
+  function actUser(){ return prof ? (src() === "statsfm" ? prof.statsfm_username : prof.lastfm_username) : null; }
+  function lfCacheKey(n){ return (src() === "statsfm" ? "rv_sf_" : "rv_lf_") + n.toLowerCase(); }
   function lfLoadCache(){
     LFS = null;
-    if (!prof || !prof.lastfm_username) return;
-    try { var c = JSON.parse(localStorage.getItem(lfCacheKey(prof.lastfm_username)) || "null"); if (c && c.plays) LFS = c; } catch(e) {}
+    if (!prof || !actUser()) return;
+    try { var c = JSON.parse(localStorage.getItem(lfCacheKey(actUser())) || "null"); if (c && c.plays) LFS = c; } catch(e) {}
   }
   function lfCall(params){
     var q = Object.keys(params).map(function(k){ return k + "=" + encodeURIComponent(params[k]); }).join("&");
@@ -1774,15 +1776,15 @@ var RV_ACCOUNTS = {
   }
   // refresh play counts by themselves when they are more than a day old
   var LF_PAUSED = true; // set to false once Last.fm Pro is active on the site's API key
-  function lfPauseBox(){ return '<div class="lfn" role="status"><span class="lfi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></span><div class="lfb"><h4>Last.fm connections are paused</h4><p>Last.fm now requires a paid Pro subscription, so connecting, refreshing and leaderboard updates are paused for now. The leaderboard shows the last numbers saved before the pause.</p></div></div>'; }
-  function lfAuto(){ if (LF_PAUSED || !LFK || !prof || !prof.lastfm_username || lfBusy) return; var old = !LFS || !LFS.at || LFS.week == null || Date.now() - LFS.at > 864e5; if (old) lfLoadStats(); }
+  function lfPauseBox(){ return '<div class="lfn" role="status"><span class="lfi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></span><div class="lfb"><h4>Last.fm connections are paused</h4><p>Last.fm now requires a paid Pro subscription, so connecting, refreshing and leaderboard updates are paused for now. The leaderboard shows the last numbers saved before the pause. You can switch to stats.fm in your profile.</p></div></div>'; }
+  function lfAuto(){ if (!prof || !actUser() || lfBusy) return; if (src() === "lastfm" && (LF_PAUSED || !LFK)) return; var old = !LFS || !LFS.at || LFS.week == null || Date.now() - LFS.at > 864e5; if (old) lfLoadStats(); }
   function lfArtist(s){ return s.cat === "solo" ? s.who : s.cat === "unit" ? "Red Velvet - IRENE & SEULGI" : "Red Velvet"; }
   function lfProg(done, total){
     var b = box.querySelector("#lfprog"); if (!b) return;
     b.querySelector("u").style.width = (total ? done / total * 100 : 0) + "%";
-    b.nextElementSibling.textContent = "Reading your Last.fm history: page " + done + " of " + total;
+    b.nextElementSibling.textContent = src() === "statsfm" ? "Reading your stats.fm history: song " + done + " of " + total : "Reading your Last.fm history: page " + done + " of " + total;
   }
-  function lfLoadStats(){ if (LF_PAUSED) return;
+  function lfLoadStats(){ if (src() === "statsfm") return sfLoadStats(); if (LF_PAUSED) return;
     if (lfBusy || !prof || !prof.lastfm_username) return;
     lfBusy = true; lfMsg = ""; var name = prof.lastfm_username, seen = {}, jobs = [];
     SONGS.forEach(function(s){ var a = lfArtist(s), k = a + "|" + s.t; if (!seen[k]) { seen[k] = 1; jobs.push({a:a, t:s.t}); } });
@@ -1833,8 +1835,8 @@ var RV_ACCOUNTS = {
   }
   var RV_CONTACT = ""; // optional link or address people should use when their update stays stuck
   function lfNotice(){
-    if (LF_PAUSED) return prof ? lfPauseBox() : "";
-    if (!prof || !prof.show_on_leaderboard || !prof.lastfm_username || lfBusy || !prof.scores_at) return "";
+    if (LF_PAUSED && src() === "lastfm") return prof ? lfPauseBox() : "";
+    if (!prof || !prof.show_on_leaderboard || !actUser() || lfBusy || !prof.scores_at) return "";
     var age = Date.now() - new Date(prof.scores_at).getTime(); if (!(age > 30 * 36e5)) return "";
     var bad = age > 54 * 36e5, days = Math.max(1, Math.round(age / 864e5));
     var ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></svg>';
@@ -1843,23 +1845,30 @@ var RV_ACCOUNTS = {
     var cbtn = RV_CONTACT ? (/^https?:/.test(RV_CONTACT) ? '<a class="abtn ghost" href="' + esc(RV_CONTACT) + '" target="_blank" rel="noopener">' + mail + 'Contact us</a>' : "") : "";
     var contact = RV_CONTACT && !/^https?:/.test(RV_CONTACT) ? ' at <b>' + esc(RV_CONTACT) + '</b>' : "";
     return '<div class="lfn' + (bad ? ' bad' : '') + '" role="alert"><span class="lfi">' + ic + '</span><div class="lfb">' +
-      '<h4>An error occurred while fetching your Last.fm data</h4>' +
+      '<h4>An error occurred while fetching your ' + (src() === "statsfm" ? "stats.fm" : "Last.fm") + ' data</h4>' +
       '<p>' + (bad ? "It has failed in the last two daily updates. Try Refresh once more, and if it still doesn't work, please contact us" + contact + " so we can fix it." : "We couldn't update your play counts in the latest daily update. Press Refresh to try again yourself. If it's still not fixed after tomorrow's update, please contact us" + contact + ".") + '</p>' +
       '<div class="arow"><button class="abtn" type="button" id="alfn">' + rf + 'Refresh now</button>' + cbtn + '<span class="lfa">Last updated ' + (days === 1 ? "yesterday" : days + " days ago") + '</span></div></div></div>';
   }
+  function srcToggle(){
+    return '<div class="srcsw"><p class="lfh">Where your play counts come from</p><div class="lbtabs ptabs" role="group" aria-label="Play count source">' + [["statsfm","stats.fm"],["lastfm","Last.fm"]].map(function(x){ return '<button type="button" data-src="' + x[0] + '" aria-pressed="' + (src() === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</div></div>';
+  }
   function lfCard(){
     var h = lfCard0();
-    if (!LF_PAUSED || !LFK) return h;
-    if (!prof.lastfm_username) return '<div class="lfc off"><h4>Connect Last.fm</h4><p>Connecting is paused for now. It will come back once the site can use Last.fm again.</p></div>';
-    return h.replace(/<button[^>]*id="alf[rl]"[\s\S]*?<\/button>/g, "").replace("Connected. Load your play counts to see them here and in each song.", "Connected. Loading play counts is paused for now.");
+    if (src() === "statsfm" || !LF_PAUSED || !LFK) return srcToggle() + h;
+    if (!prof.lastfm_username) return srcToggle() + '<div class="lfc off"><h4>Connect Last.fm</h4><p>Connecting is paused for now. It will come back once the site can use Last.fm again. You can use stats.fm instead.</p></div>';
+    return srcToggle() + h.replace(/<button[^>]*id="alf[rl]"[\s\S]*?<\/button>/g, "").replace("Connected. Load your play counts to see them here and in each song.", "Connected. Loading play counts is paused for now.");
   }
   function lfCard0(){
-    if (!LFK) return '<div class="psoon"><div class="row2"><div><b>Last.fm play counts</b><span class="d">See how many times you\'ve played every Red Velvet song.</span></div><span class="tag">Soon</span></div></div>';
-    if (!prof.lastfm_username) {
+    var PN = src() === "statsfm" ? "stats.fm" : "Last.fm";
+    if (!LFK && src() === "lastfm") return '<div class="psoon"><div class="row2"><div><b>Last.fm play counts</b><span class="d">See how many times you\'ve played every Red Velvet song.</span></div><span class="tag">Soon</span></div></div>';
+    if (src() === "statsfm" && !prof.statsfm_username) {
+      return '<div class="lfc off"><h4>Connect stats.fm</h4><p>Type your stats.fm username to see how many times you have played each Red Velvet song. A free account works, but your counts start from when you linked stats.fm to Spotify. Your profile needs to be public.</p><form id="asf" novalidate><input id="asfu" placeholder="stats.fm username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40"><button class="abtn" type="submit" id="asfb">Connect</button></form><div class="aerr" id="aerr" role="alert">' + esc(lfMsg) + '</div></div>';
+    }
+    if (src() === "lastfm" && !prof.lastfm_username) {
       return '<div class="lfc off"><h4>Connect Last.fm</h4><p>Type your Last.fm username to see how many times you have played each Red Velvet song. Your listening history needs to be public on Last.fm.</p><form id="alf" novalidate><input id="alfu" placeholder="Last.fm username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40"><button class="abtn" type="submit" id="alfb">Connect</button></form><div class="aerr" id="aerr" role="alert">' + esc(lfMsg) + '</div></div>';
     }
     var h = '<div class="lfc on">';
-    if (lfBusy) h += '<div class="lfc off"><h4>Last.fm: ' + esc(prof.lastfm_username) + '</h4><div class="lfbar" id="lfprog"><u></u></div><p>Reading your Last.fm history…</p></div>';
+    if (lfBusy) h += '<div class="lfc off"><h4>' + PN + ': ' + esc(actUser()) + '</h4><div class="lfbar" id="lfprog"><u></u></div><p>Reading your ' + PN + ' history…</p></div>';
     else if (LFS) {
       var keys = Object.keys(LFS.plays).sort(function(a, b){ return LFS.plays[b] - LFS.plays[a]; }), top = keys.slice(0, 10), mx = top.length ? LFS.plays[top[0]] : 1;
       h += '<div class="lfstats"><div class="st"><b>' + fmt(LFS.total) + '</b><span>All time</span></div><div class="st"><b>' + (LFS.month == null ? "—" : fmt(LFS.month)) + '</b><span>Last 30 days</span></div><div class="st"><b>' + (LFS.week == null ? "—" : fmt(LFS.week)) + '</b><span>Last 7 days</span></div></div>';
@@ -1867,7 +1876,7 @@ var RV_ACCOUNTS = {
         var so = SONGS.filter(function(x){ return x.t === t; })[0], g = gcOf(t);
         return '<li' + (g ? ' style="--gc:' + g + '"' : '') + '><b>' + (i + 1) + '</b><span class="lfcv">' + (so ? cover(so) : '') + '</span><div class="nm"><span>' + esc(t) + '</span><i><u style="width:' + Math.max(4, LFS.plays[t] / mx * 100) + '%"></u></i></div><em>' + fmt(LFS.plays[t]) + '</em></li>'; }).join("") + '</ol>';
       h += '<div class="arow" style="margin-top:14px"><button class="abtn ghost" type="button" id="alfr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 00-14.5-4.2M4 5v3.5h3.5M4 13a8 8 0 0014.5 4.2M20 19v-3.5h-3.5"/></svg>Refresh</button><button class="abtn ghost" type="button" id="alfd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14l-2 2a3.5 3.5 0 01-5-5l2-2M14 10l2-2a3.5 3.5 0 015 5l-2 2M8 16l8-8M4 4l2 2M20 20l-2-2"/></svg>Disconnect</button>' + (LFS.at ? '<span class="pfoot" style="margin:0 0 0 4px">Updated ' + new Date(LFS.at).toLocaleDateString() + '</span>' : '') + '</div>';
-    } else h += '<div class="lfc off"><h4><i></i>Last.fm: ' + esc(prof.lastfm_username) + '</h4><p>Connected. Load your play counts to see them here and in each song.</p><div class="arow"><button class="abtn" type="button" id="alfl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg>Load my play counts</button><button class="abtn ghost" type="button" id="alfd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14l-2 2a3.5 3.5 0 01-5-5l2-2M14 10l2-2a3.5 3.5 0 015 5l-2 2M8 16l8-8M4 4l2 2M20 20l-2-2"/></svg>Disconnect</button></div></div>';
+    } else h += '<div class="lfc off"><h4><i></i>' + PN + ': ' + esc(actUser()) + '</h4><p>Connected. Load your play counts to see them here and in each song.</p><div class="arow"><button class="abtn" type="button" id="alfl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/></svg>Load my play counts</button><button class="abtn ghost" type="button" id="alfd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14l-2 2a3.5 3.5 0 01-5-5l2-2M14 10l2-2a3.5 3.5 0 015 5l-2 2M8 16l8-8M4 4l2 2M20 20l-2-2"/></svg>Disconnect</button></div></div>';
     return h + (lfMsg ? '<div class="aerr" role="alert">' + esc(lfMsg) + '</div>' : '') + '</div>';
   }
   function lfWhy(d){
@@ -1893,6 +1902,7 @@ var RV_ACCOUNTS = {
     }, function(){ b.disabled = false; err(LFNET); });
   }
   function lfDisconnect(){
+    if (src() === "statsfm") return sfDisconnect();
     sb.from("lastfm_links").delete().eq("id", user.id).then(function(r){
       if (r.error) { lfMsg = "Couldn't disconnect. Try again."; view(); return; }
       try { localStorage.removeItem(lfCacheKey(prof.lastfm_username)); } catch(e) {}
@@ -1903,10 +1913,92 @@ var RV_ACCOUNTS = {
   if (typeof _os === "function") window.openSong = function(i){
     _os.apply(this, arguments);
     try {
-      var s = SONGS[i], n = LFS && LFS.plays && LFS.plays[s.t], a = document.querySelector("#mb .acts");
-      if (LFS && a && !document.querySelector("#mb .lfp")) a.insertAdjacentHTML("beforebegin", '<p class="lfp"><span>' + (n ? 'You have played this <b>' + fmt(n) + '</b> ' + (n === 1 ? 'time' : 'times') + ' on Last.fm.' : 'No Last.fm plays found for this song yet.') + '</span></p>');
+      var PN2 = src() === "statsfm" ? "stats.fm" : "Last.fm", s = SONGS[i], n = LFS && LFS.plays && LFS.plays[s.t], a = document.querySelector("#mb .acts");
+      if (LFS && a && !document.querySelector("#mb .lfp")) a.insertAdjacentHTML("beforebegin", '<p class="lfp"><span>' + (n ? 'You have played this <b>' + fmt(n) + '</b> ' + (n === 1 ? 'time' : 'times') + ' on ' + PN2 + '.' : 'No ' + PN2 + ' plays found for this song yet.') + '</span></p>');
     } catch(e) {}
   };
+
+  /* ----- stats.fm ----- */
+  var SFB = "https://api.stats.fm/api/v1";
+  var SFNET = "Couldn't reach stats.fm. Check your connection, or turn off any ad blocker for this site, and try again.";
+  var SFFAM = ["red velvet", "irene", "seulgi", "wendy", "joy", "yeri", "irene seulgi", "red velvet irene seulgi"];
+  function sfNorm(x){ return String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+  function sfGet(path, tries){
+    tries = tries || 0;
+    return fetch(SFB + path).then(function(r){
+      if (r.status === 429 && tries < 4) return new Promise(function(ok){ setTimeout(ok, 1500 * (tries + 1)); }).then(function(){ return sfGet(path, tries + 1); });
+      if (!r.ok) { var e = new Error("stats.fm " + r.status); e.status = r.status; throw e; }
+      return r.json();
+    });
+  }
+  function sfWhy(e){
+    if (e && e.status === 404) return "That stats.fm user wasn't found.";
+    if (e && (e.status === 401 || e.status === 403)) return "This stats.fm profile is private. In stats.fm, open Settings > Privacy and turn on top tracks, streams and stream stats.";
+    if (e && e.status === 429) return "stats.fm is busy right now. Wait a minute and try again.";
+    if (e && e.status) return "stats.fm sent back an error (" + e.status + "). Try again in a bit.";
+    return SFNET;
+  }
+  function sfConnect(){
+    var u = (document.getElementById("asfu").value || "").trim().replace(/^.*stats\.fm\/(?:user\/)?/i, "").replace(/[\/?#].*$/, "");
+    if (!/^[A-Za-z0-9_.-]{2,40}$/.test(u)) { err("Type your stats.fm username. It's the end of your profile link: stats.fm/yourname."); return; }
+    var b = document.getElementById("asfb"); b.disabled = true; err("");
+    sfGet("/users/" + encodeURIComponent(u)).then(function(d){
+      var it = d && d.item; if (!it || !it.id) { b.disabled = false; err("That stats.fm user wasn't found."); return; }
+      var ps = it.privacySettings || {};
+      if (ps.topTracks === false || ps.streams === false || ps.streamStats === false) { b.disabled = false; err("This stats.fm profile hides its listening data. In stats.fm, open Settings > Privacy and turn on top tracks, streams and stream stats."); return; }
+      var nm = it.customId || it.id;
+      sb.from("statsfm_links").upsert({id: user.id, statsfm_id: it.id, statsfm_username: nm}).then(function(r){
+        if (r.error) { b.disabled = false; err("Couldn't save your stats.fm username. The site owner may still need to finish the stats.fm setup."); return; }
+        prof.statsfm_id = it.id; prof.statsfm_username = nm; lfMsg = ""; lfLoadCache(); view(); sfLoadStats();
+      });
+    }, function(e){ b.disabled = false; err(sfWhy(e)); });
+  }
+  function sfDisconnect(){
+    sb.from("statsfm_links").delete().eq("id", user.id).then(function(r){
+      if (r.error) { lfMsg = "Couldn't disconnect. Try again."; view(); return; }
+      try { localStorage.removeItem(lfCacheKey(prof.statsfm_username)); } catch(e) {}
+      prof.statsfm_id = null; prof.statsfm_username = null; LFS = null; lfMsg = ""; view();
+    });
+  }
+  function sfLoadStats(){
+    if (lfBusy || !prof || !prof.statsfm_id) return;
+    lfBusy = true; lfMsg = "";
+    var uid = encodeURIComponent(prof.statsfm_id), name = prof.statsfm_username, fatal = "", plays = {}, arts = {}, found = [], want = {}, fam = {};
+    SONGS.forEach(function(s){ var k = sfNorm(s.t); if (k) want[k] = s.t; });
+    SFFAM.forEach(function(a){ fam[a] = 1; });
+    if (dlg.open && onHome()) view();
+    function total(ms){
+      var after = Date.now() - ms, before = Date.now(), ids = Object.keys(arts);
+      return Promise.all(ids.map(function(a){ return sfGet("/users/" + uid + "/streams/artists/" + a + "/stats?after=" + after + "&before=" + before).then(function(r){ return r && r.items && r.items.count || 0; }, function(){ return 0; }); })).then(function(v){ return v.reduce(function(x, y){ return x + y; }, 0); });
+    }
+    sfGet("/users/" + uid + "/top/tracks?range=lifetime&limit=1000").catch(function(e){ if (e && e.status === 400) return sfGet("/users/" + uid + "/top/tracks?range=lifetime&limit=500"); throw e; }).then(function(d){
+      (d.items || []).forEach(function(it){
+        var tr = it.track; if (!tr || !tr.artists) return;
+        if (!tr.artists.some(function(a){ return fam[sfNorm(a.name)]; })) return;
+        var t = want[sfNorm(tr.name)]; if (!t) return;
+        found.push({id: tr.id, t: t});
+        tr.artists.forEach(function(a){ if (fam[sfNorm(a.name)]) arts[a.id] = 1; });
+      });
+      var n = found.length, done = 0, i = 0; lfProg(0, n);
+      function worker(){
+        if (fatal || i >= found.length) return Promise.resolve();
+        var f = found[i++];
+        return sfGet("/users/" + uid + "/streams/tracks/" + f.id + "/stats?range=lifetime").then(function(r){ var c = r && r.items && r.items.count || 0; if (c > 0) plays[f.t] = (plays[f.t] || 0) + c; }, function(e){ fatal = sfWhy(e); }).then(function(){ done++; lfProg(done, n); }).then(worker);
+      }
+      return Promise.all([worker(), worker(), worker(), worker()]);
+    }).then(function(){
+      if (fatal) return;
+      return Promise.all([total(7 * 864e5), total(30 * 864e5)]).then(function(w){
+        var tot = 0; Object.keys(plays).forEach(function(k){ tot += plays[k]; });
+        LFS = {at: Date.now(), plays: plays, total: tot, week: w[0], month: w[1]};
+        try { localStorage.setItem(lfCacheKey(name), JSON.stringify(LFS)); } catch(e) {}
+      });
+    }, function(e){ fatal = sfWhy(e); }).then(function(){
+      lfBusy = false;
+      if (fatal) { lfMsg = fatal; if (dlg.open && onHome()) view(); return; }
+      return lbPublish().then(function(){ if (dlg.open && onHome()) view(); lbHome(); }, function(){ if (dlg.open && onHome()) view(); });
+    });
+  }
 
   /* ----- leaderboards ----- */
   var LBT = [["week","plays_week","Weekly","in the last 7 days","this week"],["month","plays_month","Monthly","in the last 30 days","this month"],["all","plays_all","All time","across all time","all time"]];
@@ -1949,7 +2041,7 @@ var RV_ACCOUNTS = {
   }
   function lbCard(){
     var on = !!(prof && prof.show_on_leaderboard);
-    return '<div class="optin"><div><b>Show me on the leaderboards</b><span class="d">' + (prof.lastfm_username ? 'Everyone can see your username, picture and play counts.' : 'Connect Last.fm first to join.') + '</span></div><button type="button" class="sw" id="alb" role="switch" aria-checked="' + on + '" aria-label="Show me on the leaderboards"' + (prof.lastfm_username ? '' : ' disabled') + '></button></div>' +
+    return '<div class="optin"><div><b>Show me on the leaderboards</b><span class="d">' + (actUser() ? 'Everyone can see your username, picture and play counts.' : 'Connect ' + (src() === "statsfm" ? "stats.fm" : "Last.fm") + ' first to join.') + '</span></div><button type="button" class="sw" id="alb" role="switch" aria-checked="' + on + '" aria-label="Show me on the leaderboards"' + (actUser() ? '' : ' disabled') + '></button></div>' +
       '<div class="lbpf"><p class="lfh">Fan leaderboard</p>' + lbTabs("data-lbp", lbProfTab) + '<div id="lbpbody"><div class="lbempty">Loading…</div></div></div>';
   }
   function lbTotals(period){
@@ -1969,7 +2061,9 @@ var RV_ACCOUNTS = {
   }
   function lbPublish(){
     if (!prof || !prof.show_on_leaderboard || !LFS || LFS.week == null) return Promise.resolve();
-    var v = {plays_week: LFS.week, plays_month: LFS.month, plays_all: LFS.total, scores_at: new Date().toISOString()};
+    var now = new Date().toISOString(), v = {plays_week: LFS.week, plays_month: LFS.month, plays_all: LFS.total, scores_at: now};
+    if (src() === "statsfm") { v.sfm_week = LFS.week; v.sfm_month = LFS.month; v.sfm_all = LFS.total; v.sfm_at = now; }
+    else { v.lf_week = LFS.week; v.lf_month = LFS.month; v.lf_all = LFS.total; }
     return sb.from("profiles").update(v).eq("id", user.id).then(function(r){ if (!r.error) Object.assign(prof, v); });
   }
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -1996,13 +2090,16 @@ var RV_ACCOUNTS = {
     if (!user) { prof = null; setBtn(); cb && cb(); return; }
     function fin(r){
       prof = r.data || {username: (user.user_metadata && user.user_metadata.username) || "you", avatar: "anon"};
-      sb.from("lastfm_links").select("lastfm_username").eq("id", user.id).maybeSingle().then(function(l){
+      Promise.all([sb.from("lastfm_links").select("lastfm_username").eq("id", user.id).maybeSingle(), sb.from("statsfm_links").select("statsfm_id,statsfm_username").eq("id", user.id).maybeSingle()]).then(function(a){
+        var l = a[0], sf = a[1];
         prof.lastfm_username = l && l.data && l.data.lastfm_username || null;
+        prof.statsfm_id = sf && sf.data && sf.data.statsfm_id || null; prof.statsfm_username = sf && sf.data && sf.data.statsfm_username || null;
+        if (prof.listen_source !== "statsfm" && prof.listen_source !== "lastfm") prof.listen_source = prof.lastfm_username ? "lastfm" : "statsfm";
         lfLoadCache(); setBtn(); cb && cb(); lfAuto();
       }, function(){ lfLoadCache(); setBtn(); cb && cb(); });
     }
-    sb.from("profiles").select("username,avatar,created_at,show_on_leaderboard,plays_week,plays_month,plays_all,scores_at").eq("id", user.id).maybeSingle().then(function(r){
-      if (r.error) { sb.from("profiles").select("username,avatar,created_at").eq("id", user.id).maybeSingle().then(fin); return; }
+    sb.from("profiles").select("username,avatar,created_at,show_on_leaderboard,plays_week,plays_month,plays_all,scores_at,listen_source,lf_week,lf_month,lf_all,sfm_week,sfm_month,sfm_all,sfm_at").eq("id", user.id).maybeSingle().then(function(r){
+      if (r.error) { sb.from("profiles").select("username,avatar,created_at,show_on_leaderboard,plays_week,plays_month,plays_all,scores_at").eq("id", user.id).maybeSingle().then(function(r2){ if (r2.error) { sb.from("profiles").select("username,avatar,created_at").eq("id", user.id).maybeSingle().then(fin); return; } fin(r2); }); return; }
       fin(r);
     });
   }
@@ -2164,6 +2261,14 @@ var RV_ACCOUNTS = {
     if (t.id === "apw") { step = "pw"; view(); return; }
     if (t.id === "alfl" || t.id === "alfr" || t.id === "alfn") { lfLoadStats(); return; }
     if (t.id === "alfd") { lfDisconnect(); return; }
+    if (t.dataset.src) {
+      var ns = t.dataset.src; if (ns === src()) return;
+      prof.listen_source = ns; lfMsg = ""; lfLoadCache();
+      var pre = ns === "statsfm" ? "sfm_" : "lf_", uv = {listen_source: ns};
+      if (prof.show_on_leaderboard && (ns === "statsfm" ? prof.sfm_at : prof.lf_all > 0)) { uv.plays_week = prof[pre + "week"] || 0; uv.plays_month = prof[pre + "month"] || 0; uv.plays_all = prof[pre + "all"] || 0; }
+      sb.from("profiles").update(uv).eq("id", user.id).then(function(r){ if (!r.error) Object.assign(prof, uv); view(); lbHome(); lfAuto(); });
+      view(); return;
+    }
     if (t.dataset.lbp) { lbProfTab = t.dataset.lbp; box.querySelectorAll("[data-lbp]").forEach(function(b){ b.setAttribute("aria-pressed", String(b === t)); }); lbProfile(); return; }
     if (t.id === "alb") {
       var want = !(prof && prof.show_on_leaderboard); t.disabled = true;
@@ -2196,7 +2301,7 @@ var RV_ACCOUNTS = {
     }
   });
   box.addEventListener("submit", function(e){
-    e.preventDefault(); if (e.target.id === "alf") { lfConnect(); return; } if (busy) return; if (e.target.id === "apwf") { pwSave(); return; }
+    e.preventDefault(); if (e.target.id === "alf") { lfConnect(); return; } if (e.target.id === "asf") { sfConnect(); return; } if (busy) return; if (e.target.id === "apwf") { pwSave(); return; }
     var up = tab === "up", u = document.getElementById("au").value.trim(), p = document.getElementById("ap").value;
     if (!validUser(u)) { err("Usernames use 3 to 20 letters, numbers, dots, dashes or underscores."); return; }
     if (p.length < 8) { err("Use a password with at least 8 characters."); return; }
