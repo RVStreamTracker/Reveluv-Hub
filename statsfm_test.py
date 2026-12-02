@@ -37,6 +37,11 @@ try: aid = s["items"]["artists"][0]["id"]
 except Exception: pass
 if aid:
     show("6. my streams of that artist", "/users/" + uid + "/streams/artists/" + str(aid) + "/stats?range=lifetime")
-    show("7. my top Red Velvet songs", "/users/" + uid + "/top/artists/" + str(aid) + "/tracks?range=lifetime&limit=5") if False else None
-else:
-    print("\n(could not find the artist id, skipping 6)")
+t = show("7. search for the song Psycho", "/search/elastic?query=Red%20Velvet%20Psycho&type=track&limit=3")
+tid = None
+try: tid = t["items"]["tracks"][0]["id"]
+except Exception: pass
+if tid:
+    show("8. my streams of that song", "/users/" + uid + "/streams/tracks/" + str(tid) + "/stats?range=lifetime")
+    show("9. same, last 4 weeks", "/users/" + uid + "/streams/tracks/" + str(tid) + "/stats?range=weeks")
+print("\nisPlus for this profile:", ((u or {}).get("item") or {}).get("isPlus"))
