@@ -1,679 +1,4 @@
 {
- "2026-10-10": {
-  "Surfin' Boy": {
-   "s": 10866643,
-   "y": 5359831,
-   "l": 293227
-  },
-  "Run Devil Run": {
-   "s": 1328086,
-   "y": 2549148,
-   "l": 92954
-  },
-  "Cosmic": {
-   "s": 109147463,
-   "y": 59902800,
-   "l": 1191097
-  },
-  "Chill Kill": {
-   "s": 53876939,
-   "y": 31443883,
-   "l": 778196
-  },
-  "Birthday": {
-   "s": 36614170,
-   "y": 37082942,
-   "l": 870107
-  },
-  "Feel My Rhythm": {
-   "s": 189894309,
-   "y": 91634976,
-   "l": 2398359
-  },
-  "Queendom": {
-   "s": 143576739,
-   "y": 134789497,
-   "l": 2869465
-  },
-  "Psycho": {
-   "s": 574073782,
-   "y": 438730401,
-   "l": 6629226
-  },
-  "Umpah Umpah": {
-   "s": 42972785,
-   "y": 53006200,
-   "l": 1687866
-  },
-  "Zimzalabim": {
-   "s": 98437719,
-   "y": 108667002,
-   "l": 2858357
-  },
-  "RBB (Really Bad Boy)": {
-   "s": 71312070,
-   "y": 80485534,
-   "l": 1963130
-  },
-  "Power Up": {
-   "s": 92354932,
-   "y": 128139305,
-   "l": 2077148
-  },
-  "Bad Boy": {
-   "s": 374512467,
-   "y": 450075429,
-   "l": 4342013
-  },
-  "Peek-A-Boo": {
-   "s": 250897557,
-   "y": 259590735,
-   "l": 3182988
-  },
-  "Red Flavor": {
-   "s": 230004285,
-   "y": 215571155,
-   "l": 2577259
-  },
-  "Rookie": {
-   "s": 50257431,
-   "y": 76957824,
-   "l": 1014467
-  },
-  "Russian Roulette": {
-   "s": 264127746,
-   "y": 299258958,
-   "l": 2957705
-  },
-  "Automatic": {
-   "s": 25168888,
-   "y": 29354958,
-   "l": 389454
-  },
-  "Dumb Dumb": {
-   "s": 105058082,
-   "y": 158989470,
-   "l": 1563360
-  },
-  "One Of These Nights": {
-   "s": 26869193,
-   "y": 30492294,
-   "l": 612325
-  },
-  "Ice Cream Cake": {
-   "s": 85171279,
-   "y": 141992803,
-   "l": 1556032
-  },
-  "Happiness": {
-   "s": 52488234,
-   "y": 119523150,
-   "l": 1425791
-  },
-  "Hot Girls Cold Vibe": {
-   "s": 1805833
-  },
-  "Hula Hoop": {
-   "s": 1862817
-  },
-  "Orchestra": {
-   "s": 3184393
-  },
-  "Hawaii": {
-   "s": 1367278
-  },
-  "Sweet Dreams": {
-   "s": 6004684
-  },
-  "Night Drive": {
-   "s": 6731617
-  },
-  "Bubble": {
-   "s": 6229822
-  },
-  "Sunflower": {
-   "s": 9671648
-  },
-  "Last Drop": {
-   "s": 9441304
-  },
-  "Love Arcade": {
-   "s": 6629894
-  },
-  "Knock Knock (Who's There?)": {
-   "s": 10841747
-  },
-  "Will I Ever See You Again?": {
-   "s": 10305149
-  },
-  "Underwater": {
-   "s": 16401347
-  },
-  "Iced Coffee": {
-   "s": 7699970
-  },
-  "Nightmare": {
-   "s": 7375923
-  },
-  "One Kiss": {
-   "s": 7102626
-  },
-  "Bulldozer": {
-   "s": 5778614
-  },
-  "Scenery": {
-   "s": 4818423
-  },
-  "Wings": {
-   "s": 4720900
-  },
-  "Bye Bye": {
-   "s": 30564554
-  },
-  "Celebrate": {
-   "s": 8565315
-  },
-  "On A Ride": {
-   "s": 10640823
-  },
-  "Zoom": {
-   "s": 16873004
-  },
-  "Bamboleo": {
-   "s": 24267003
-  },
-  "Beg For Me": {
-   "s": 14605181
-  },
-  "Good, Bad, Ugly": {
-   "s": 8504410
-  },
-  "In My Dreams": {
-   "s": 55313514
-  },
-  "Rainbow Halo": {
-   "s": 10200177
-  },
-  "Better Be": {
-   "s": 7692393
-  },
-  "Hello, Sunset": {
-   "s": 15857512
-  },
-  "Knock On Wood": {
-   "s": 10410041
-  },
-  "Pose": {
-   "s": 24003608
-  },
-  "Pushin' N Pullin'": {
-   "s": 10689102
-  },
-  "In & Out": {
-   "s": 34186603
-  },
-  "La Rouge": {
-   "s": 7706238
-  },
-  "Remember Forever": {
-   "s": 12081520
-  },
-  "Carpool": {
-   "s": 9015923
-  },
-  "Eyes Locked, Hands Locked": {
-   "s": 14737883
-  },
-  "Jumpin'": {
-   "s": 7835665
-  },
-  "Ladies Night": {
-   "s": 11328560
-  },
-  "Love Is The Way": {
-   "s": 10293505
-  },
-  "Bing Bing": {
-   "s": 8045118
-  },
-  "LP": {
-   "s": 15703345
-  },
-  "Milkshake": {
-   "s": 10472528
-  },
-  "Parade": {
-   "s": 8138593
-  },
-  "Sunny Side Up!": {
-   "s": 27203545
-  },
-  "Butterflies": {
-   "s": 16201804
-  },
-  "Sassy Me": {
-   "s": 8628093
-  },
-  "So Good": {
-   "s": 14912093
-  },
-  "Taste": {
-   "s": 4939995
-  },
-  "Blue Lemonade": {
-   "s": 14125320
-  },
-  "Hit That Drum": {
-   "s": 6263048
-  },
-  "Mosquito": {
-   "s": 5364368
-  },
-  "Mr. E": {
-   "s": 5047991
-  },
-  "With You": {
-   "s": 6378164
-  },
-  "All Right": {
-   "s": 8392699
-  },
-  "Time To Love": {
-   "s": 10314395
-  },
-  "About Love": {
-   "s": 12342696
-  },
-  "Attaboy": {
-   "s": 9014378
-  },
-  "I Just": {
-   "s": 21313544
-  },
-  "Kingdom Come": {
-   "s": 33888456
-  },
-  "Look": {
-   "s": 20572498
-  },
-  "Moonlight Melody": {
-   "s": 9898511
-  },
-  "My Second Date": {
-   "s": 11026257
-  },
-  "Perfect 10": {
-   "s": 11921474
-  },
-  "Hear The Sea": {
-   "s": 8359365
-  },
-  "Mojito": {
-   "s": 5749615
-  },
-  "You Better Know": {
-   "s": 18034041
-  },
-  "Zoo": {
-   "s": 13927496
-  },
-  "Body Talk": {
-   "s": 7454900
-  },
-  "Happily Ever After": {
-   "s": 6944580
-  },
-  "Last Love": {},
-  "Little Little": {
-   "s": 9601744
-  },
-  "Talk To Me": {
-   "s": 15376693
-  },
-  "Bad Dracula": {
-   "s": 6851635
-  },
-  "Fool": {
-   "s": 5592541
-  },
-  "Lucky Girl": {
-   "s": 8741848
-  },
-  "My Dear": {
-   "s": 5905990
-  },
-  "Some Love": {
-   "s": 4509480
-  },
-  "Sunny Afternoon": {
-   "s": 5808114
-  },
-  "Cool Hot Sweet Love": {
-   "s": 8544029
-  },
-  "First Time": {
-   "s": 4517879
-  },
-  "Light Me Up": {
-   "s": 6173281
-  },
-  "Rose Scent Breeze": {
-   "s": 3049757
-  },
-  "Campfire": {
-   "s": 4956767
-  },
-  "Cool World": {
-   "s": 5542163
-  },
-  "Day 1": {
-   "s": 73365631
-  },
-  "Don't U Wait No More": {
-   "s": 5459576
-  },
-  "Huff n Puff": {
-   "s": 7011632
-  },
-  "Lady's Room": {
-   "s": 5239345
-  },
-  "Oh Boy": {
-   "s": 12511100
-  },
-  "Red Dress": {
-   "s": 7595951
-  },
-  "Time Slip": {
-   "s": 8401684
-  },
-  "Candy": {},
-  "Somethin' Kinda Crazy": {
-   "s": 8796551
-  },
-  "Stupid Cupid": {
-   "s": 4917460
-  },
-  "Take It Slow": {
-   "s": 8224710
-  },
-  "Sappy": {
-   "s": 12085551
-  },
-  "#Cookie Jar": {
-   "s": 15620666
-  },
-  "Wildside": {
-   "s": 18830342
-  },
-  "Sayonara": {
-   "s": 6489191
-  },
-  "Aitai-tai": {
-   "s": 6110291
-  },
-  "Color of Love": {
-   "s": 4388924
-  },
-  "Marionette": {
-   "s": 4424598
-  },
-  "Swimming Pool": {
-   "s": 4321080
-  },
-  "Snap Snap": {
-   "s": 2167341
-  },
-  "'Cause it's you": {
-   "s": 3002532
-  },
-  "Jackpot": {
-   "s": 1777791
-  },
-  "Monster": {
-   "s": 160805950
-  },
-  "Naughty": {
-   "s": 61385950
-  },
-  "TILT": {
-   "s": 12563933
-  },
-  "Feel Good": {
-   "s": 9340135
-  },
-  "Jelly": {
-   "s": 7886416
-  },
-  "Diamond": {
-   "s": 7385727
-  },
-  "Uncover (Sung by SEULGI)": {
-   "s": 5583106
-  },
-  "Girl Next Door": {
-   "s": 3625679
-  },
-  "Heaven": {
-   "s": 3744499
-  },
-  "Irresistible": {
-   "s": 2923396
-  },
-  "Trampoline": {
-   "s": 2786267
-  },
-  "What's Your Problem?": {
-   "s": 2410673
-  },
-  "Cheetah": {
-   "s": 611657
-  },
-  "Fall 4 U": {
-   "s": 12330
-  },
-  "Wave": {
-   "s": 12494
-  },
-  "Free": {
-   "s": 252327
-  },
-  "28 Reasons": {
-   "s": 88521248
-  },
-  "Wow Thing": {
-   "s": 43672039
-  },
-  "Anywhere But Home": {
-   "s": 31020504
-  },
-  "Baby, Not Baby": {
-   "s": 15696619
-  },
-  "Dead Man Runnin'": {
-   "s": 11777865
-  },
-  "Bad Boy, Sad Girl": {
-   "s": 11016974
-  },
-  "Los Angeles": {
-   "s": 7195286
-  },
-  "Crown": {
-   "s": 6309743
-  },
-  "Praying": {
-   "s": 4820785
-  },
-  "In my memory": {
-   "s": 4425604
-  },
-  "Better Dayz": {
-   "s": 2576699
-  },
-  "Weakness": {
-   "s": 2216385
-  },
-  "Whatever": {
-   "s": 2051729
-  },
-  "Rollin' (With My Homies)": {
-   "s": 2030318
-  },
-  "Always": {
-   "s": 1487255
-  },
-  "Like A Flower": {
-   "s": 22424500
-  },
-  "Summer Rain": {
-   "s": 4139887
-  },
-  "Strawberry Silhouette": {
-   "s": 3285108
-  },
-  "Calling Me Back": {
-   "s": 2648850
-  },
-  "Ka-Ching": {
-   "s": 2460889
-  },
-  "Start Line": {
-   "s": 2113206
-  },
-  "Winter Wish": {
-   "s": 2030022
-  },
-  "I Feel Pretty": {
-   "s": 1743867
-  },
-  "Biggest Fan": {
-   "s": 4796953
-  },
-  "Best Believe": {
-   "s": 1127727
-  },
-  "Don't Wanna Get Up": {
-   "s": 1050841
-  },
-  "Face To Face": {
-   "s": 802405
-  },
-  "Million Miles Away": {
-   "s": 942477
-  },
-  "Love Can Make A Way": {
-   "s": 851446
-  },
-  "Black Halo": {
-   "s": 742105
-  },
-  "SPIT IT OUT": {
-   "s": 701318
-  },
-  "MTV (My Timeless Video)": {
-   "s": 718399
-  },
-  "Wasteland": {
-   "s": 673519
-  },
-  "Written In The Stars": {
-   "s": 65018526
-  },
-  "Like Water": {
-   "s": 40443344
-  },
-  "What If Love": {
-   "s": 35428097
-  },
-  "Goodbye": {
-   "s": 31648347
-  },
-  "When This Rain Stops": {
-   "s": 27262927
-  },
-  "Wish You Hell": {
-   "s": 21674124
-  },
-  "His Car Isn't Yours": {
-   "s": 14718581
-  },
-  "Daydream": {
-   "s": 14170598
-  },
-  "Best Friend (with SEULGI)": {
-   "s": 8800223
-  },
-  "Why Can't You Love Me?": {
-   "s": 8774040
-  },
-  "Airport Goodbyes": {
-   "s": 6471727
-  },
-  "The Road": {
-   "s": 5458821
-  },
-  "Queen Of The Party": {
-   "s": 3395604
-  },
-  "Vermilion": {
-   "s": 2946443
-  },
-  "Better Judgement": {
-   "s": 2937167
-  },
-  "Best Ever": {
-   "s": 2608369
-  },
-  "Hate²": {
-   "s": 1628410
-  },
-  "Girls": {
-   "s": 1097187
-  },
-  "Hello": {
-   "s": 80526948
-  },
-  "Introduce me a good person": {
-   "s": 32776045
-  },
-  "Je T'aime": {
-   "s": 15731279
-  },
-  "Day By Day": {
-   "s": 7089539
-  },
-  "Happy Birthday To You": {
-   "s": 5519051
-  },
-  "If Only": {
-   "s": 4188161
-  },
-  "Love Splash!": {
-   "s": 3443730
-  },
-  "Be There For You": {
-   "s": 3045011
-  },
-  "Your Name": {
-   "s": 1708039
-  },
-  "My Lips Like Warm Coffee": {
-   "s": 1053935
-  },
-  "Scent Of Green": {
-   "s": 783100
-  },
-  "Unwritten Page": {
-   "s": 681033
-  },
-  "Cuddle": {
-   "s": 537256
-  },
-  "Love Condition": {
-   "s": 387814
-  }
- },
  "2026-10-11": {
   "Surfin' Boy": {
    "s": 10951982,
@@ -37349,6 +36674,499 @@
   "Love Splash!": {
    "y": 1615562,
    "l": 101645
+  }
+ },
+ "2026-12-10": {
+  "Surfin' Boy": {
+   "s": 13921173,
+   "y": 6243660,
+   "l": 299751
+  },
+  "Run Devil Run": {
+   "s": 1366881,
+   "y": 2626361,
+   "l": 93636
+  },
+  "Cosmic": {
+   "s": 113000602,
+   "y": 61491493,
+   "l": 1195284
+  },
+  "Chill Kill": {
+   "s": 54551103,
+   "y": 31697631,
+   "l": 778871
+  },
+  "Birthday": {
+   "y": 37162509,
+   "l": 869584
+  },
+  "Feel My Rhythm": {
+   "s": 191596009,
+   "y": 92240542,
+   "l": 2398149
+  },
+  "Queendom": {
+   "s": 144481748,
+   "y": 135191403,
+   "l": 2867654
+  },
+  "Psycho": {
+   "s": 582408780,
+   "y": 442037008,
+   "l": 6634819
+  },
+  "Umpah Umpah": {
+   "s": 43281245,
+   "y": 53124959,
+   "l": 1687242
+  },
+  "Zimzalabim": {
+   "s": 98991586,
+   "y": 108866472,
+   "l": 2857388
+  },
+  "RBB (Really Bad Boy)": {
+   "y": 80679091,
+   "l": 1962965
+  },
+  "Power Up": {
+   "s": 92921640,
+   "y": 128332105,
+   "l": 2076337
+  },
+  "Bad Boy": {
+   "s": 381362605,
+   "y": 453940204,
+   "l": 4347446
+  },
+  "Peek-A-Boo": {
+   "s": 253077825,
+   "y": 260405058,
+   "l": 3185353
+  },
+  "Red Flavor": {
+   "s": 232412324,
+   "y": 216178127,
+   "l": 2577937
+  },
+  "Rookie": {
+   "y": 77058427,
+   "l": 1014231
+  },
+  "Russian Roulette": {
+   "s": 272844823,
+   "y": 302656284,
+   "l": 2969323
+  },
+  "Automatic": {
+   "y": 29444768,
+   "l": 390103
+  },
+  "Dumb Dumb": {
+   "s": 106869469,
+   "y": 159536721,
+   "l": 1567516
+  },
+  "One Of These Nights": {
+   "s": 27144308,
+   "y": 30566265,
+   "l": 612500
+  },
+  "Ice Cream Cake": {
+   "y": 142277400,
+   "l": 1556315
+  },
+  "Happiness": {
+   "y": 119991451,
+   "l": 1429106
+  },
+  "Hot Girls Cold Vibe": {
+   "s": 2033819
+  },
+  "Hula Hoop": {
+   "s": 2128781
+  },
+  "Orchestra": {
+   "s": 3825921
+  },
+  "Hawaii": {
+   "s": 1543399
+  },
+  "Sweet Dreams": {
+   "s": 6127695,
+   "y": 1468678,
+   "l": 81493
+  },
+  "Night Drive": {
+   "s": 6906230
+  },
+  "Bubble": {
+   "s": 6358069
+  },
+  "Sunflower": {
+   "s": 9852523
+  },
+  "Last Drop": {
+   "s": 9682644
+  },
+  "Love Arcade": {
+   "s": 6753885
+  },
+  "Knock Knock (Who's There?)": {
+   "s": 11007397
+  },
+  "Will I Ever See You Again?": {
+   "s": 10545842
+  },
+  "Underwater": {
+   "s": 16785904
+  },
+  "Iced Coffee": {
+   "s": 7846937
+  },
+  "Nightmare": {
+   "s": 7497788
+  },
+  "One Kiss": {
+   "s": 7218359
+  },
+  "Bulldozer": {
+   "s": 5884429
+  },
+  "Scenery": {
+   "s": 4901060
+  },
+  "Wings": {
+   "s": 4798215
+  },
+  "Bye Bye": {},
+  "Celebrate": {},
+  "On A Ride": {},
+  "Zoom": {},
+  "Bamboleo": {
+   "s": 24570707
+  },
+  "Beg For Me": {
+   "s": 14721069
+  },
+  "Good, Bad, Ugly": {
+   "s": 8589248
+  },
+  "In My Dreams": {
+   "s": 56625803
+  },
+  "Rainbow Halo": {
+   "s": 10290209
+  },
+  "Better Be": {
+   "s": 7746828
+  },
+  "Hello, Sunset": {
+   "s": 16005909,
+   "y": 955891,
+   "l": 84953
+  },
+  "Knock On Wood": {
+   "s": 10494891
+  },
+  "Pose": {
+   "s": 24148042
+  },
+  "Pushin' N Pullin'": {
+   "s": 10795743
+  },
+  "In & Out": {
+   "s": 34399022
+  },
+  "La Rouge": {
+   "s": 7764790
+  },
+  "Remember Forever": {
+   "s": 12155265
+  },
+  "Carpool": {
+   "s": 9076243
+  },
+  "Eyes Locked, Hands Locked": {
+   "s": 14861223
+  },
+  "Jumpin'": {
+   "s": 7879442
+  },
+  "Ladies Night": {
+   "s": 11410236
+  },
+  "Love Is The Way": {
+   "s": 10355311
+  },
+  "Bing Bing": {
+   "s": 8086446
+  },
+  "LP": {
+   "s": 15828457
+  },
+  "Milkshake": {
+   "s": 10522360,
+   "y": 5272683,
+   "l": 364271
+  },
+  "Parade": {
+   "s": 8183079
+  },
+  "Sunny Side Up!": {
+   "s": 27369435
+  },
+  "Butterflies": {},
+  "Sassy Me": {},
+  "So Good": {},
+  "Taste": {},
+  "Blue Lemonade": {
+   "s": 14242942
+  },
+  "Hit That Drum": {
+   "s": 6306028
+  },
+  "Mosquito": {
+   "s": 5393959
+  },
+  "Mr. E": {
+   "s": 5076659
+  },
+  "With You": {
+   "s": 6412676
+  },
+  "All Right": {
+   "s": 8445654
+  },
+  "Time To Love": {
+   "s": 10423656
+  },
+  "About Love": {
+   "s": 12592079
+  },
+  "Attaboy": {
+   "s": 9072634
+  },
+  "I Just": {
+   "s": 21474506
+  },
+  "Kingdom Come": {
+   "s": 34453969
+  },
+  "Look": {
+   "s": 20772052
+  },
+  "Moonlight Melody": {
+   "s": 9970892
+  },
+  "My Second Date": {
+   "s": 11089407
+  },
+  "Perfect 10": {
+   "s": 12060829
+  },
+  "Hear The Sea": {
+   "s": 8504475
+  },
+  "Mojito": {
+   "s": 5787277
+  },
+  "You Better Know": {
+   "s": 18184150
+  },
+  "Zoo": {
+   "s": 13998924
+  },
+  "Body Talk": {},
+  "Happily Ever After": {},
+  "Last Love": {},
+  "Little Little": {},
+  "Talk To Me": {},
+  "Bad Dracula": {
+   "s": 6902984
+  },
+  "Fool": {
+   "s": 5631391
+  },
+  "Lucky Girl": {
+   "s": 8829252
+  },
+  "My Dear": {
+   "s": 6002972
+  },
+  "Some Love": {
+   "s": 4540053
+  },
+  "Sunny Afternoon": {
+   "s": 5866015
+  },
+  "Cool Hot Sweet Love": {
+   "s": 8606181
+  },
+  "First Time": {
+   "s": 4557039
+  },
+  "Light Me Up": {
+   "s": 6221396
+  },
+  "Rose Scent Breeze": {
+   "s": 3077928
+  },
+  "Campfire": {
+   "s": 4999827
+  },
+  "Cool World": {
+   "s": 5601725
+  },
+  "Day 1": {
+   "s": 78843806
+  },
+  "Don't U Wait No More": {
+   "s": 5508207
+  },
+  "Huff n Puff": {
+   "s": 7089249
+  },
+  "Lady's Room": {
+   "s": 5294707
+  },
+  "Oh Boy": {
+   "s": 12658258
+  },
+  "Red Dress": {
+   "s": 7652581
+  },
+  "Time Slip": {
+   "s": 8509851
+  },
+  "Candy": {},
+  "Somethin' Kinda Crazy": {},
+  "Stupid Cupid": {},
+  "Take It Slow": {},
+  "Sappy": {
+   "s": 12150493
+  },
+  "#Cookie Jar": {
+   "s": 15746911
+  },
+  "Wildside": {
+   "s": 18999465
+  },
+  "Sayonara": {
+   "s": 6542589
+  },
+  "Aitai-tai": {
+   "s": 6212851
+  },
+  "Color of Love": {
+   "s": 4437370
+  },
+  "Marionette": {
+   "s": 4475852
+  },
+  "Swimming Pool": {
+   "s": 4358158
+  },
+  "Snap Snap": {
+   "s": 2193151
+  },
+  "'Cause it's you": {
+   "s": 3026133
+  },
+  "Jackpot": {
+   "s": 1798938
+  },
+  "Monster": {
+   "y": 146349791,
+   "l": 3851800
+  },
+  "Naughty": {
+   "y": 22985835,
+   "l": 951157
+  },
+  "TILT": {
+   "y": 5895735,
+   "l": 281494
+  },
+  "Cheetah": {
+   "y": 1816928,
+   "l": 72313
+  },
+  "28 Reasons": {
+   "y": 33030998,
+   "l": 1053762
+  },
+  "Wow Thing": {
+   "y": 60692271,
+   "l": 1393113
+  },
+  "Anywhere But Home": {
+   "y": 1791573,
+   "l": 96414
+  },
+  "Baby, Not Baby": {
+   "y": 6887354,
+   "l": 280282
+  },
+  "Bad Boy, Sad Girl": {
+   "y": 1797937,
+   "l": 109803
+  },
+  "Like A Flower": {
+   "y": 5892956,
+   "l": 273246
+  },
+  "Biggest Fan": {
+   "y": 2830311,
+   "l": 156409
+  },
+  "Love Can Make A Way": {
+   "y": 374992,
+   "l": 19980
+  },
+  "Before Sunrise": {
+   "y": 10113391,
+   "l": 27414
+  },
+  "Even That Is Love": {
+   "s": 346419
+  },
+  "Written In The Stars": {
+   "y": 15400200,
+   "l": 833225
+  },
+  "Like Water": {
+   "y": 20340197,
+   "l": 1152249
+  },
+  "Wish You Hell": {
+   "y": 5768103,
+   "l": 236349
+  },
+  "Daydream": {
+   "y": 10252010,
+   "l": 40153
+  },
+  "Sunkiss": {
+   "y": 8116523,
+   "l": 72275
+  },
+  "Hello": {
+   "y": 34320179,
+   "l": 1603360
+  },
+  "Introduce me a good person": {
+   "y": 19499922,
+   "l": 157215
+  },
+  "Je T'aime": {
+   "y": 5251376,
+   "l": 303783
+  },
+  "Love Splash!": {
+   "y": 1615940,
+   "l": 101644
   }
  }
 }
