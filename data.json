@@ -1,59 +1,59 @@
 {
- "updated": "2026/12/12",
+ "updated": "2026/12/13",
  "xdates": {
   "Irene & Seulgi": "2026/11/08",
   "Seulgi": "2026/11/08",
   "Irene": "2026/11/08",
-  "Wendy": "2026/12/14",
+  "Wendy": "2026/12/15",
   "Joy": "2026/11/08"
  },
  "songs": {
   "Surfin' Boy": {
    "spotify": {
-    "total": 14076230,
-    "yday": 36827
+    "total": 14113944,
+    "yday": 37714
    },
    "youtube": {
-    "total": 6300548,
-    "yday": 15024,
-    "likes": 300448,
-    "ylikes": 226
+    "total": 6315378,
+    "yday": 14830,
+    "likes": 300581,
+    "ylikes": 133
    }
   },
   "Run Devil Run": {
    "spotify": {
-    "total": 1369420,
-    "yday": 628
+    "total": 1370011,
+    "yday": 591
    },
    "youtube": {
-    "total": 2629506,
-    "yday": 752,
-    "likes": 93665,
-    "ylikes": 5
+    "total": 2630291,
+    "yday": 785,
+    "likes": 93674,
+    "ylikes": 9
    }
   },
   "Cosmic": {
    "spotify": {
-    "total": 113261128,
-    "yday": 69602
+    "total": 113323683,
+    "yday": 62555
    },
    "youtube": {
-    "total": 61587195,
+    "total": 61611461,
     "yday": 23976,
-    "likes": 1195590,
-    "ylikes": 25
+    "likes": 1195687,
+    "ylikes": 97
    }
   },
   "Chill Kill": {
    "spotify": {
-    "total": 54597863,
-    "yday": 11839
+    "total": 54608654,
+    "yday": 10791
    },
    "youtube": {
-    "total": 31712444,
+    "total": 31716281,
     "yday": 3696,
-    "likes": 778917,
-    "ylikes": 0
+    "likes": 778936,
+    "ylikes": 19
    }
   },
   "Birthday": {
@@ -63,70 +63,70 @@
     "est": false
    },
    "youtube": {
-    "total": 37167804,
+    "total": 37169206,
     "yday": 1320,
-    "likes": 869567,
-    "ylikes": 0
+    "likes": 869579,
+    "ylikes": 12
    }
   },
   "Feel My Rhythm": {
    "spotify": {
-    "total": 191712421,
-    "yday": 28099
+    "total": 191738252,
+    "yday": 25831
    },
    "youtube": {
-    "total": 92276453,
+    "total": 92285678,
     "yday": 8952,
-    "likes": 2398240,
-    "ylikes": 0
+    "likes": 2398269,
+    "ylikes": 29
    }
   },
   "Queendom": {
    "spotify": {
-    "total": 144542643,
-    "yday": 14377
+    "total": 144555980,
+    "yday": 13337
    },
    "youtube": {
-    "total": 135216662,
+    "total": 135222925,
     "yday": 6408,
-    "likes": 2867596,
-    "ylikes": 0
+    "likes": 2867611,
+    "ylikes": 15
    }
   },
   "Psycho": {
    "spotify": {
-    "total": 582901427,
-    "yday": 125853
+    "total": 583022138,
+    "yday": 120711
    },
    "youtube": {
-    "total": 442296298,
+    "total": 442364322,
     "yday": 64776,
-    "likes": 6635237,
-    "ylikes": 1
+    "likes": 6635447,
+    "ylikes": 210
    }
   },
   "Umpah Umpah": {
    "spotify": {
-    "total": 43301276,
-    "yday": 5011
+    "total": 43305657,
+    "yday": 4381
    },
    "youtube": {
-    "total": 53132528,
+    "total": 53134470,
     "yday": 1872,
-    "likes": 1687211,
-    "ylikes": 0
+    "likes": 1687212,
+    "ylikes": 1
    }
   },
   "Zimzalabim": {
    "spotify": {
-    "total": 99028101,
-    "yday": 9118
+    "total": 99036547,
+    "yday": 8446
    },
    "youtube": {
-    "total": 108879838,
+    "total": 108883251,
     "yday": 3384,
-    "likes": 2857329,
-    "ylikes": 0
+    "likes": 2857353,
+    "ylikes": 24
    }
   },
   "RBB (Really Bad Boy)": {
@@ -136,58 +136,58 @@
     "est": false
    },
    "youtube": {
-    "total": 80690835,
+    "total": 80693751,
     "yday": 2952,
-    "likes": 1962923,
-    "ylikes": 0
+    "likes": 1962934,
+    "ylikes": 11
    }
   },
   "Power Up": {
    "spotify": {
-    "total": 92961072,
-    "yday": 10738
+    "total": 92970609,
+    "yday": 9537
    },
    "youtube": {
-    "total": 128344590,
+    "total": 128347683,
     "yday": 3120,
-    "likes": 2076300,
-    "ylikes": 0
+    "likes": 2076316,
+    "ylikes": 16
    }
   },
   "Bad Boy": {
    "spotify": {
-    "total": 381786263,
-    "yday": 106407
+    "total": 381885205,
+    "yday": 98942
    },
    "youtube": {
-    "total": 454188765,
+    "total": 454256449,
     "yday": 61536,
-    "likes": 4347798,
-    "ylikes": 64
+    "likes": 4347934,
+    "ylikes": 136
    }
   },
   "Peek-A-Boo": {
    "spotify": {
-    "total": 253219373,
-    "yday": 36902
+    "total": 253252298,
+    "yday": 32925
    },
    "youtube": {
-    "total": 260455998,
+    "total": 260468949,
     "yday": 12768,
-    "likes": 3185471,
-    "ylikes": 18
+    "likes": 3185563,
+    "ylikes": 92
    }
   },
   "Red Flavor": {
    "spotify": {
-    "total": 232569383,
-    "yday": 40733
+    "total": 232606733,
+    "yday": 37350
    },
    "youtube": {
-    "total": 216217939,
+    "total": 216227484,
     "yday": 10128,
-    "likes": 2577986,
-    "ylikes": 0
+    "likes": 2578016,
+    "ylikes": 30
    }
   },
   "Rookie": {
@@ -197,22 +197,22 @@
     "est": false
    },
    "youtube": {
-    "total": 77064623,
+    "total": 77066186,
     "yday": 1560,
-    "likes": 1014201,
-    "ylikes": 0
+    "likes": 1014214,
+    "ylikes": 13
    }
   },
   "Russian Roulette": {
    "spotify": {
-    "total": 273451534,
-    "yday": 151344
+    "total": 273602624,
+    "yday": 151090
    },
    "youtube": {
-    "total": 302881183,
+    "total": 302935000,
     "yday": 57384,
-    "likes": 2969974,
-    "ylikes": 139
+    "likes": 2970149,
+    "ylikes": 175
    }
   },
   "Automatic": {
@@ -222,34 +222,34 @@
     "est": false
    },
    "youtube": {
-    "total": 29450937,
+    "total": 29452300,
     "yday": 1560,
-    "likes": 390143,
-    "ylikes": 6
+    "likes": 390158,
+    "ylikes": 15
    }
   },
   "Dumb Dumb": {
    "spotify": {
-    "total": 106988517,
-    "yday": 29023
+    "total": 107015362,
+    "yday": 26845
    },
    "youtube": {
-    "total": 159573407,
+    "total": 159582257,
     "yday": 9312,
-    "likes": 1567715,
-    "ylikes": 11
+    "likes": 1567790,
+    "ylikes": 75
    }
   },
   "One Of These Nights": {
    "spotify": {
-    "total": 27163764,
-    "yday": 4918
+    "total": 27168368,
+    "yday": 4604
    },
    "youtube": {
-    "total": 30571031,
+    "total": 30572221,
     "yday": 1176,
-    "likes": 612493,
-    "ylikes": 0
+    "likes": 612505,
+    "ylikes": 12
    }
   },
   "Ice Cream Cake": {
@@ -259,10 +259,10 @@
     "est": false
    },
    "youtube": {
-    "total": 142295550,
+    "total": 142299854,
     "yday": 4536,
-    "likes": 1556334,
-    "ylikes": 0
+    "likes": 1556356,
+    "ylikes": 22
    }
   },
   "Happiness": {
@@ -272,147 +272,147 @@
     "est": false
    },
    "youtube": {
-    "total": 120019778,
+    "total": 120026383,
     "yday": 7224,
-    "likes": 1429269,
-    "ylikes": 21
+    "likes": 1429329,
+    "ylikes": 60
    }
   },
   "Hot Girls Cold Vibe": {
    "spotify": {
-    "total": 2046850,
-    "yday": 3283
+    "total": 2049713,
+    "yday": 2863
    },
    "youtube": null
   },
   "Hula Hoop": {
    "spotify": {
-    "total": 2143182,
-    "yday": 3490
+    "total": 2146521,
+    "yday": 3339
    },
    "youtube": null
   },
   "Orchestra": {
    "spotify": {
-    "total": 3862336,
-    "yday": 8899
+    "total": 3870625,
+    "yday": 8289
    },
    "youtube": null
   },
   "Hawaii": {
    "spotify": {
-    "total": 1553240,
-    "yday": 2434
+    "total": 1555463,
+    "yday": 2223
    },
    "youtube": null
   },
   "Sweet Dreams": {
    "spotify": {
-    "total": 6135940,
-    "yday": 1928
+    "total": 6137640,
+    "yday": 1700
    },
    "youtube": {
-    "total": 1470399,
-    "yday": 476,
-    "likes": 81507,
+    "total": 1470809,
+    "yday": 410,
+    "likes": 81508,
     "ylikes": 1
    }
   },
   "Night Drive": {
    "spotify": {
-    "total": 6917649,
-    "yday": 3046
+    "total": 6920576,
+    "yday": 2927
    },
    "youtube": null
   },
   "Bubble": {
    "spotify": {
-    "total": 6366524,
-    "yday": 2057
+    "total": 6368509,
+    "yday": 1985
    },
    "youtube": null
   },
   "Sunflower": {
    "spotify": {
-    "total": 9865105,
-    "yday": 3027
+    "total": 9867676,
+    "yday": 2571
    },
    "youtube": null
   },
   "Last Drop": {
    "spotify": {
-    "total": 9698195,
-    "yday": 3693
+    "total": 9701676,
+    "yday": 3481
    },
    "youtube": null
   },
   "Love Arcade": {
    "spotify": {
-    "total": 6762102,
-    "yday": 2017
+    "total": 6764006,
+    "yday": 1904
    },
    "youtube": null
   },
   "Knock Knock (Who's There?)": {
    "spotify": {
-    "total": 11017959,
-    "yday": 2727
+    "total": 11020264,
+    "yday": 2305
    },
    "youtube": null
   },
   "Will I Ever See You Again?": {
    "spotify": {
-    "total": 10561154,
-    "yday": 3633
+    "total": 10564430,
+    "yday": 3276
    },
    "youtube": null
   },
   "Underwater": {
    "spotify": {
-    "total": 16812906,
-    "yday": 6453
+    "total": 16819032,
+    "yday": 6126
    },
    "youtube": null
   },
   "Iced Coffee": {
    "spotify": {
-    "total": 7856567,
-    "yday": 2415
+    "total": 7858719,
+    "yday": 2152
    },
    "youtube": null
   },
   "Nightmare": {
    "spotify": {
-    "total": 7505558,
-    "yday": 1867
+    "total": 7507257,
+    "yday": 1699
    },
    "youtube": null
   },
   "One Kiss": {
    "spotify": {
-    "total": 7226045,
-    "yday": 1942
+    "total": 7227887,
+    "yday": 1842
    },
    "youtube": null
   },
   "Bulldozer": {
    "spotify": {
-    "total": 5891557,
-    "yday": 1807
+    "total": 5893070,
+    "yday": 1513
    },
    "youtube": null
   },
   "Scenery": {
    "spotify": {
-    "total": 4906461,
-    "yday": 1280
+    "total": 4907731,
+    "yday": 1270
    },
    "youtube": null
   },
   "Wings": {
    "spotify": {
-    "total": 4803361,
-    "yday": 1368
+    "total": 4804597,
+    "yday": 1236
    },
    "youtube": null
   },
@@ -450,172 +450,172 @@
   },
   "Bamboleo": {
    "spotify": {
-    "total": 24591451,
-    "yday": 5090
+    "total": 24596462,
+    "yday": 5011
    },
    "youtube": null
   },
   "Beg For Me": {
    "spotify": {
-    "total": 14729043,
-    "yday": 1942
+    "total": 14730854,
+    "yday": 1811
    },
    "youtube": null
   },
   "Good, Bad, Ugly": {
    "spotify": {
-    "total": 8595121,
-    "yday": 1446
+    "total": 8596388,
+    "yday": 1267
    },
    "youtube": null
   },
   "In My Dreams": {
    "spotify": {
-    "total": 56715208,
-    "yday": 23737
+    "total": 56738767,
+    "yday": 23559
    },
    "youtube": null
   },
   "Rainbow Halo": {
    "spotify": {
-    "total": 10296427,
-    "yday": 1570
+    "total": 10297887,
+    "yday": 1460
    },
    "youtube": null
   },
   "Better Be": {
    "spotify": {
-    "total": 7750578,
-    "yday": 985
+    "total": 7751569,
+    "yday": 991
    },
    "youtube": null
   },
   "Hello, Sunset": {
    "spotify": {
-    "total": 16016039,
-    "yday": 2352
+    "total": 16018404,
+    "yday": 2365
    },
    "youtube": {
-    "total": 956184,
-    "yday": 79,
-    "likes": 84954,
+    "total": 956253,
+    "yday": 69,
+    "likes": 84955,
     "ylikes": 1
    }
   },
   "Knock On Wood": {
    "spotify": {
-    "total": 10500906,
-    "yday": 1442
+    "total": 10502278,
+    "yday": 1372
    },
    "youtube": null
   },
   "Pose": {
    "spotify": {
-    "total": 24158409,
-    "yday": 2389
+    "total": 24160669,
+    "yday": 2260
    },
    "youtube": null
   },
   "Pushin' N Pullin'": {
    "spotify": {
-    "total": 10802623,
-    "yday": 1719
+    "total": 10804151,
+    "yday": 1528
    },
    "youtube": null
   },
   "In & Out": {
    "spotify": {
-    "total": 34413019,
-    "yday": 3423
+    "total": 34416050,
+    "yday": 3031
    },
    "youtube": null
   },
   "La Rouge": {
    "spotify": {
-    "total": 7768864,
-    "yday": 948
+    "total": 7769790,
+    "yday": 926
    },
    "youtube": null
   },
   "Remember Forever": {
    "spotify": {
-    "total": 12160465,
-    "yday": 1236
+    "total": 12161757,
+    "yday": 1292
    },
    "youtube": null
   },
   "Carpool": {
    "spotify": {
-    "total": 9080177,
-    "yday": 960
+    "total": 9081107,
+    "yday": 930
    },
    "youtube": null
   },
   "Eyes Locked, Hands Locked": {
    "spotify": {
-    "total": 14869632,
-    "yday": 1951
+    "total": 14871440,
+    "yday": 1808
    },
    "youtube": null
   },
   "Jumpin'": {
    "spotify": {
-    "total": 7882351,
-    "yday": 695
+    "total": 7882965,
+    "yday": 614
    },
    "youtube": null
   },
   "Ladies Night": {
    "spotify": {
-    "total": 11415835,
-    "yday": 1351
+    "total": 11417057,
+    "yday": 1222
    },
    "youtube": null
   },
   "Love Is The Way": {
    "spotify": {
-    "total": 10359506,
-    "yday": 1024
+    "total": 10360421,
+    "yday": 915
    },
    "youtube": null
   },
   "Bing Bing": {
    "spotify": {
-    "total": 8089219,
-    "yday": 689
+    "total": 8089891,
+    "yday": 672
    },
    "youtube": null
   },
   "LP": {
    "spotify": {
-    "total": 15837102,
-    "yday": 2045
+    "total": 15839037,
+    "yday": 1935
    },
    "youtube": null
   },
   "Milkshake": {
    "spotify": {
-    "total": 10525740,
-    "yday": 796
+    "total": 10526548,
+    "yday": 808
    },
    "youtube": {
-    "total": 5273163,
-    "yday": 146,
-    "likes": 364262,
+    "total": 5273281,
+    "yday": 118,
+    "likes": 364260,
     "ylikes": 0
    }
   },
   "Parade": {
    "spotify": {
-    "total": 8186072,
-    "yday": 736
+    "total": 8186819,
+    "yday": 747
    },
    "youtube": null
   },
   "Sunny Side Up!": {
    "spotify": {
-    "total": 27380279,
-    "yday": 2691
+    "total": 27382784,
+    "yday": 2505
    },
    "youtube": null
   },
@@ -653,134 +653,134 @@
   },
   "Blue Lemonade": {
    "spotify": {
-    "total": 14250592,
-    "yday": 1846
+    "total": 14252334,
+    "yday": 1742
    },
    "youtube": null
   },
   "Hit That Drum": {
    "spotify": {
-    "total": 6308777,
-    "yday": 678
+    "total": 6309418,
+    "yday": 641
    },
    "youtube": null
   },
   "Mosquito": {
    "spotify": {
-    "total": 5396025,
-    "yday": 537
+    "total": 5396494,
+    "yday": 469
    },
    "youtube": null
   },
   "Mr. E": {
    "spotify": {
-    "total": 5078519,
-    "yday": 464
+    "total": 5078975,
+    "yday": 456
    },
    "youtube": null
   },
   "With You": {
    "spotify": {
-    "total": 6415144,
-    "yday": 593
+    "total": 6415677,
+    "yday": 533
    },
    "youtube": null
   },
   "All Right": {
    "spotify": {
-    "total": 8449293,
-    "yday": 852
+    "total": 8450071,
+    "yday": 778
    },
    "youtube": null
   },
   "Time To Love": {
    "spotify": {
-    "total": 10431317,
-    "yday": 1667
+    "total": 10432892,
+    "yday": 1575
    },
    "youtube": null
   },
   "About Love": {
    "spotify": {
-    "total": 12608189,
-    "yday": 3720
+    "total": 12612131,
+    "yday": 3942
    },
    "youtube": null
   },
   "Attaboy": {
    "spotify": {
-    "total": 9076648,
-    "yday": 988
+    "total": 9077477,
+    "yday": 829
    },
    "youtube": null
   },
   "I Just": {
    "spotify": {
-    "total": 21484870,
-    "yday": 2644
+    "total": 21487129,
+    "yday": 2259
    },
    "youtube": null
   },
   "Kingdom Come": {
    "spotify": {
-    "total": 34495860,
-    "yday": 10047
+    "total": 34505446,
+    "yday": 9586
    },
    "youtube": null
   },
   "Look": {
    "spotify": {
-    "total": 20785576,
-    "yday": 3213
+    "total": 20788500,
+    "yday": 2924
    },
    "youtube": null
   },
   "Moonlight Melody": {
    "spotify": {
-    "total": 9976122,
-    "yday": 1297
+    "total": 9977272,
+    "yday": 1150
    },
    "youtube": null
   },
   "My Second Date": {
    "spotify": {
-    "total": 11093801,
-    "yday": 1099
+    "total": 11094784,
+    "yday": 983
    },
    "youtube": null
   },
   "Perfect 10": {
    "spotify": {
-    "total": 12070162,
-    "yday": 2227
+    "total": 12072296,
+    "yday": 2134
    },
    "youtube": null
   },
   "Hear The Sea": {
    "spotify": {
-    "total": 8517251,
-    "yday": 2588
+    "total": 8519679,
+    "yday": 2428
    },
    "youtube": null
   },
   "Mojito": {
    "spotify": {
-    "total": 5789807,
-    "yday": 608
+    "total": 5790333,
+    "yday": 526
    },
    "youtube": null
   },
   "You Better Know": {
    "spotify": {
-    "total": 18194227,
-    "yday": 2423
+    "total": 18196381,
+    "yday": 2154
    },
    "youtube": null
   },
   "Zoo": {
    "spotify": {
-    "total": 14003846,
-    "yday": 1244
+    "total": 14004934,
+    "yday": 1088
    },
    "youtube": null
   },
@@ -826,134 +826,134 @@
   },
   "Bad Dracula": {
    "spotify": {
-    "total": 6906314,
-    "yday": 846
+    "total": 6907137,
+    "yday": 823
    },
    "youtube": null
   },
   "Fool": {
    "spotify": {
-    "total": 5633902,
-    "yday": 631
+    "total": 5634496,
+    "yday": 594
    },
    "youtube": null
   },
   "Lucky Girl": {
    "spotify": {
-    "total": 8835430,
-    "yday": 1421
+    "total": 8836922,
+    "yday": 1492
    },
    "youtube": null
   },
   "My Dear": {
    "spotify": {
-    "total": 6009942,
-    "yday": 1615
+    "total": 6011553,
+    "yday": 1611
    },
    "youtube": null
   },
   "Some Love": {
    "spotify": {
-    "total": 4541929,
-    "yday": 480
+    "total": 4542418,
+    "yday": 489
    },
    "youtube": null
   },
   "Sunny Afternoon": {
    "spotify": {
-    "total": 5870013,
-    "yday": 1037
+    "total": 5870955,
+    "yday": 942
    },
    "youtube": null
   },
   "Cool Hot Sweet Love": {
    "spotify": {
-    "total": 8610504,
-    "yday": 1133
+    "total": 8611464,
+    "yday": 960
    },
    "youtube": null
   },
   "First Time": {
    "spotify": {
-    "total": 4559457,
-    "yday": 575
+    "total": 4559986,
+    "yday": 529
    },
    "youtube": null
   },
   "Light Me Up": {
    "spotify": {
-    "total": 6224652,
-    "yday": 785
+    "total": 6225362,
+    "yday": 710
    },
    "youtube": null
   },
   "Rose Scent Breeze": {
    "spotify": {
-    "total": 3079818,
-    "yday": 435
+    "total": 3080266,
+    "yday": 448
    },
    "youtube": null
   },
   "Campfire": {
    "spotify": {
-    "total": 5002837,
-    "yday": 719
+    "total": 5003473,
+    "yday": 636
    },
    "youtube": null
   },
   "Cool World": {
    "spotify": {
-    "total": 5605952,
-    "yday": 951
+    "total": 5606818,
+    "yday": 866
    },
    "youtube": null
   },
   "Day 1": {
    "spotify": {
-    "total": 79192227,
-    "yday": 82477
+    "total": 79276621,
+    "yday": 84394
    },
    "youtube": null
   },
   "Don't U Wait No More": {
    "spotify": {
-    "total": 5511496,
-    "yday": 786
+    "total": 5512241,
+    "yday": 745
    },
    "youtube": null
   },
   "Huff n Puff": {
    "spotify": {
-    "total": 7093892,
-    "yday": 1149
+    "total": 7094930,
+    "yday": 1038
    },
    "youtube": null
   },
   "Lady's Room": {
    "spotify": {
-    "total": 5298502,
-    "yday": 943
+    "total": 5299313,
+    "yday": 811
    },
    "youtube": null
   },
   "Oh Boy": {
    "spotify": {
-    "total": 12668193,
-    "yday": 2331
+    "total": 12670436,
+    "yday": 2243
    },
    "youtube": null
   },
   "Red Dress": {
    "spotify": {
-    "total": 7656711,
-    "yday": 962
+    "total": 7657536,
+    "yday": 825
    },
    "youtube": null
   },
   "Time Slip": {
    "spotify": {
-    "total": 8517338,
-    "yday": 1892
+    "total": 8519066,
+    "yday": 1728
    },
    "youtube": null
   },
@@ -991,78 +991,78 @@
   },
   "Sappy": {
    "spotify": {
-    "total": 12154877,
-    "yday": 1060
+    "total": 12155819,
+    "yday": 942
    },
    "youtube": null
   },
   "#Cookie Jar": {
    "spotify": {
-    "total": 15755356,
-    "yday": 2162
+    "total": 15757233,
+    "yday": 1877
    },
    "youtube": null
   },
   "Wildside": {
    "spotify": {
-    "total": 19009923,
-    "yday": 2555
+    "total": 19012279,
+    "yday": 2356
    },
    "youtube": null
   },
   "Sayonara": {
    "spotify": {
-    "total": 6545603,
-    "yday": 753
+    "total": 6546330,
+    "yday": 727
    },
    "youtube": null
   },
   "Aitai-tai": {
    "spotify": {
-    "total": 6218842,
-    "yday": 1357
+    "total": 6220242,
+    "yday": 1400
    },
    "youtube": null
   },
   "Color of Love": {
    "spotify": {
-    "total": 4440572,
-    "yday": 775
+    "total": 4441247,
+    "yday": 675
    },
    "youtube": null
   },
   "Marionette": {
    "spotify": {
-    "total": 4479024,
-    "yday": 730
+    "total": 4479758,
+    "yday": 734
    },
    "youtube": null
   },
   "Swimming Pool": {
    "spotify": {
-    "total": 4360457,
-    "yday": 524
+    "total": 4360963,
+    "yday": 506
    },
    "youtube": null
   },
   "Snap Snap": {
    "spotify": {
-    "total": 2194769,
-    "yday": 381
+    "total": 2195157,
+    "yday": 388
    },
    "youtube": null
   },
   "'Cause it's you": {
    "spotify": {
-    "total": 3027534,
-    "yday": 326
+    "total": 3027858,
+    "yday": 324
    },
    "youtube": null
   },
   "Jackpot": {
    "spotify": {
-    "total": 1800425,
-    "yday": 486
+    "total": 1800745,
+    "yday": 320
    },
    "youtube": null
   },
@@ -1073,10 +1073,10 @@
     "est": false
    },
    "youtube": {
-    "total": 146372336,
+    "total": 146377649,
     "yday": 5688,
-    "likes": 3851779,
-    "ylikes": 0
+    "likes": 3851798,
+    "ylikes": 19
    }
   },
   "Naughty": {
@@ -1086,10 +1086,10 @@
     "est": false
    },
    "youtube": {
-    "total": 22991162,
-    "yday": 1424,
-    "likes": 951144,
-    "ylikes": 0
+    "total": 22992532,
+    "yday": 1370,
+    "likes": 951153,
+    "ylikes": 9
    }
   },
   "TILT": {
@@ -1099,10 +1099,10 @@
     "est": false
    },
    "youtube": {
-    "total": 5905478,
+    "total": 5907925,
     "yday": 2376,
-    "likes": 281534,
-    "ylikes": 10
+    "likes": 281549,
+    "ylikes": 15
    }
   },
   "Feel Good": {
@@ -1184,10 +1184,10 @@
     "est": true
    },
    "youtube": {
-    "total": 1839575,
-    "yday": 5309,
-    "likes": 72555,
-    "ylikes": 60
+    "total": 1844645,
+    "yday": 5070,
+    "likes": 72627,
+    "ylikes": 72
    }
   },
   "Fall 4 U": {
@@ -1229,10 +1229,10 @@
     "est": false
    },
    "youtube": {
-    "total": 33042805,
-    "yday": 2921,
-    "likes": 1053807,
-    "ylikes": 0
+    "total": 33045678,
+    "yday": 2873,
+    "likes": 1053827,
+    "ylikes": 20
    }
   },
   "Wow Thing": {
@@ -1242,10 +1242,10 @@
     "est": false
    },
    "youtube": {
-    "total": 60698026,
-    "yday": 1434,
-    "likes": 1393073,
-    "ylikes": 0
+    "total": 60699598,
+    "yday": 1572,
+    "likes": 1393075,
+    "ylikes": 2
    }
   },
   "Anywhere But Home": {
@@ -1255,9 +1255,9 @@
     "est": false
    },
    "youtube": {
-    "total": 1793866,
-    "yday": 631,
-    "likes": 96425,
+    "total": 1794424,
+    "yday": 558,
+    "likes": 96428,
     "ylikes": 3
    }
   },
@@ -1268,10 +1268,10 @@
     "est": false
    },
    "youtube": {
-    "total": 6896735,
-    "yday": 2266,
-    "likes": 280322,
-    "ylikes": 11
+    "total": 6899124,
+    "yday": 2389,
+    "likes": 280336,
+    "ylikes": 14
    }
   },
   "Dead Man Runnin'": {
@@ -1294,10 +1294,10 @@
     "est": false
    },
    "youtube": {
-    "total": 1799202,
-    "yday": 337,
-    "likes": 109812,
-    "ylikes": 1
+    "total": 1799557,
+    "yday": 355,
+    "likes": 109811,
+    "ylikes": 0
    }
   },
   "Los Angeles": {
@@ -1384,10 +1384,10 @@
     "est": false
    },
    "youtube": {
-    "total": 5901173,
-    "yday": 2086,
-    "likes": 273268,
-    "ylikes": 0
+    "total": 5903062,
+    "yday": 1889,
+    "likes": 273274,
+    "ylikes": 6
    }
   },
   "Summer Rain": {
@@ -1453,10 +1453,10 @@
     "est": false
    },
    "youtube": {
-    "total": 2839716,
-    "yday": 2369,
-    "likes": 156469,
-    "ylikes": 16
+    "total": 2842091,
+    "yday": 2375,
+    "likes": 156486,
+    "ylikes": 17
    }
   },
   "Best Believe": {
@@ -1498,10 +1498,10 @@
     "est": true
    },
    "youtube": {
-    "total": 377891,
-    "yday": 636,
-    "likes": 19997,
-    "ylikes": 1
+    "total": 378953,
+    "yday": 1062,
+    "likes": 20001,
+    "ylikes": 4
    }
   },
   "Black Halo": {
@@ -1538,61 +1538,61 @@
   },
   "Before Sunrise": {
    "spotify": {
-    "total": 887352,
-    "yday": 33109,
+    "total": 919253,
+    "yday": 31901,
     "est": false
    },
    "youtube": {
-    "total": 10198005,
-    "yday": 20586,
-    "likes": 28264,
-    "ylikes": 232
+    "total": 10217072,
+    "yday": 19067,
+    "likes": 28416,
+    "ylikes": 152
    }
   },
   "Special Dust": {
    "spotify": {
-    "total": 288552,
-    "yday": 7574,
+    "total": 295280,
+    "yday": 6728,
     "est": false
    },
    "youtube": null
   },
   "Timeline": {
    "spotify": {
-    "total": 276224,
-    "yday": 8509,
+    "total": 284974,
+    "yday": 8750,
     "est": false
    },
    "youtube": null
   },
   "WORST": {
    "spotify": {
-    "total": 242102,
-    "yday": 6218,
+    "total": 248281,
+    "yday": 6179,
     "est": false
    },
    "youtube": null
   },
   "Shadows": {
    "spotify": {
-    "total": 256660,
-    "yday": 7191,
+    "total": 263226,
+    "yday": 6566,
     "est": false
    },
    "youtube": null
   },
   "Golden Hour": {
    "spotify": {
-    "total": 229010,
-    "yday": 6942,
+    "total": 235433,
+    "yday": 6423,
     "est": false
    },
    "youtube": null
   },
   "Even That Is Love": {
    "spotify": {
-    "total": 393481,
-    "yday": 8673,
+    "total": 402917,
+    "yday": 9436,
     "est": false
    },
    "youtube": null
@@ -1604,9 +1604,9 @@
     "est": false
    },
    "youtube": {
-    "total": 15402214,
-    "yday": 566,
-    "likes": 833211,
+    "total": 15402772,
+    "yday": 558,
+    "likes": 833210,
     "ylikes": 0
    }
   },
@@ -1617,9 +1617,9 @@
     "est": false
    },
    "youtube": {
-    "total": 20344014,
-    "yday": 953,
-    "likes": 1152213,
+    "total": 20344997,
+    "yday": 983,
+    "likes": 1152211,
     "ylikes": 0
    }
   },
@@ -1659,10 +1659,10 @@
     "est": false
    },
    "youtube": {
-    "total": 5770555,
-    "yday": 596,
-    "likes": 236355,
-    "ylikes": 0
+    "total": 5771090,
+    "yday": 535,
+    "likes": 236358,
+    "ylikes": 3
    }
   },
   "Spring Love": {
@@ -1687,10 +1687,10 @@
     "est": false
    },
    "youtube": {
-    "total": 10446316,
-    "yday": 46856,
-    "likes": 40656,
-    "ylikes": 113
+    "total": 10496284,
+    "yday": 49968,
+    "likes": 40777,
+    "ylikes": 121
    }
   },
   "Two Words": {
@@ -1746,10 +1746,10 @@
     "est": false
    },
    "youtube": {
-    "total": 8121279,
-    "yday": 1147,
-    "likes": 72301,
-    "ylikes": 6
+    "total": 8122354,
+    "yday": 1075,
+    "likes": 72304,
+    "ylikes": 3
    }
   },
   "Queen Of The Party": {
@@ -1890,10 +1890,10 @@
     "est": false
    },
    "youtube": {
-    "total": 34327092,
-    "yday": 1749,
-    "likes": 1603327,
-    "ylikes": 0
+    "total": 34328903,
+    "yday": 1811,
+    "likes": 1603333,
+    "ylikes": 6
    }
   },
   "Introduce me a good person": {
@@ -1903,10 +1903,10 @@
     "est": false
    },
    "youtube": {
-    "total": 19513830,
-    "yday": 3641,
-    "likes": 157239,
-    "ylikes": 5
+    "total": 19517246,
+    "yday": 3416,
+    "likes": 157240,
+    "ylikes": 1
    }
   },
   "Je T'aime": {
@@ -1916,9 +1916,9 @@
     "est": false
    },
    "youtube": {
-    "total": 5254477,
-    "yday": 714,
-    "likes": 303785,
+    "total": 5255202,
+    "yday": 725,
+    "likes": 303784,
     "ylikes": 0
    }
   },
@@ -2014,10 +2014,10 @@
     "est": false
    },
    "youtube": {
-    "total": 1617876,
-    "yday": 440,
-    "likes": 101646,
-    "ylikes": 0
+    "total": 1618308,
+    "yday": 432,
+    "likes": 101650,
+    "ylikes": 4
    }
   },
   "Be There For You": {
@@ -3534,7 +3534,7 @@
  "covers": {},
  "covers_tried": {},
  "apple": {
-  "updated": "2026/12/14",
+  "updated": "2026/12/15",
   "best": {
    "Red Velvet": {
     "Surfin' Boy": {
@@ -3583,7 +3583,7 @@
   }
  },
  "itunes": {
-  "updated": "2026/12/14",
+  "updated": "2026/12/15",
   "best": {
    "Wendy": {
     "Recharge Me": {
@@ -3672,8 +3672,8 @@
      "LA": {
       "p": 2,
       "d": "2026/12/12",
-      "l": "2026/12/14",
-      "n": 6
+      "l": "2026/12/15",
+      "n": 10
      },
      "HK": {
       "p": 169,
@@ -3970,7 +3970,7 @@
      "VE": {
       "p": 11,
       "d": "2026/11/20",
-      "l": "2026/12/14",
+      "l": "2026/12/15",
       "n": 13
      },
      "MX": {
@@ -4238,8 +4238,14 @@
      "DO": {
       "p": 3,
       "d": "2026/12/11",
-      "l": "2026/12/14",
-      "n": 81
+      "l": "2026/12/15",
+      "n": 106
+     },
+     "CO": {
+      "p": 22,
+      "d": "2026/12/15",
+      "l": "2026/12/15",
+      "n": 22
      }
     },
     "Punto Y Aparte": {
